@@ -1,0 +1,15 @@
+## Welcome to the wikicraft wiki!
+
+### 文档
+- wikicraft网站设计文档: [[http://lc76l2.axshare.com]]
+
+### 分工
+
+欢迎， 吴峰和周俊加入了，加上我和Leio是4位开发。 大家都有全站开发的经历。 大致的分工是：
+
+- 吴锋 （偏前端）：模块化编辑器UI， 模版UI，...
+- 周俊 （偏后端）：后台数据库， Rest API， Client JS API， 和其它除了编辑之外的前端UI开发。 
+- NPL技术支持： Leio, LiXizhi, 
+- 主策划：李宇
+
+到后面会加入测试和美术。 另外，等基础框架做好，中间还会有人加入， 批量写编辑器插件和模版。
