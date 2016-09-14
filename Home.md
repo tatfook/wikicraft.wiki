@@ -2,6 +2,7 @@
 
 ### 文档
 - wikicraft网站设计文档: [[http://lc76l2.axshare.com]]
+- QQ群： Wikicraft开发者 154239254
 
 ### 分工
 
