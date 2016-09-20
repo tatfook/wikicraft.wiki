@@ -1,5 +1,5 @@
 ## NPLPackageManager文档
-NPLPackage Manager 包含是一个本地网站(NPL Code Wiki)和官方网站(wikicraft.cn)。 
+NPLPackage Manager 包含一个本地网站(NPL Code Wiki)和官方网站(wikicraft.cn)。 
 - [NPL Code Wiki](https://github.com/LiXizhi/NPLRuntime/wiki/NPLCodeWiki) 是未来`NPLRuntime`的启动界面
     - 未来运行`npl 无参数`在`localhost:8099`下会默认启动`NPL Code Wiki`提供除了命令行之外用图形化的方式新建，管理NPL项目的方法。
 - [[http://wikicraft.cn]]是未来我们产品的主要入口官网。Paracraft的用户和NPL开发者都会注册为会员，拥有自己的作品网站。 
