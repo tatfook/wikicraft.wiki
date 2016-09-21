@@ -19,8 +19,30 @@ NPLPackage Manager的功能类似[[https://www.npmjs.com/]]或其他语言的包
 - 管理页面： 管理员可以将某些插件标记为官方推荐
 
 ### 参考
-[[https://visualstudiogallery.msdn.microsoft.com/]]
-![image](https://cloud.githubusercontent.com/assets/94537/18659961/7f12b214-7f40-11e6-9495-c02d97a8e86f.png)
-
 [[https://www.npmjs.com/]]
 ![image](https://cloud.githubusercontent.com/assets/94537/18660002/ba54fb66-7f40-11e6-9720-28392da5008a.png)
+
+
+###  UI设计文档
+制作下面的页面
+
+### `localhost:8099/npl_packages` 
+列出本地已经安装的NPL Packages， 当前的Packages目录， 以及`安装新Package`的按钮。 
+点击`在线安装新Package`可以直接访问官网的Rest API，拉数据显示，或者跳转到http://wikicraft.cn/wiki/npl_packages
+
+类似下面是visual studio 本地的插件管理窗口， 可以在没有互联网的情况下访问：
+![image](https://cloud.githubusercontent.com/assets/94537/18697531/a2cdd56c-7ff4-11e6-9ede-76d5bc05854b.png)
+
+[[https://visualstudiogallery.msdn.microsoft.com/]]是它的插件官网， 也可以从上面安装：
+![image](https://cloud.githubusercontent.com/assets/94537/18659961/7f12b214-7f40-11e6-9495-c02d97a8e86f.png)
+
+
+### 官方插件管理`http://wikicraft.cn/wiki/npl_packages` 
+这里需要优美的展现各种npl_packages和Paracraft Mod (分开两个页面). 这个页面是面向最终用户的。
+
+### 官方插件Rest API `http://wikicraft.cn/api/wiki/models/npl_packages/get` 
+获取插件列表。 
+
+### 本地安装Rest API `http://127.0.0.1:8099/ajax/npl_packages?action=install&url=...` 
+可在当前Packages目录安装指定插件
+
