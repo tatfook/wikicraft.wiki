@@ -15,6 +15,9 @@
 
 [/org_footer]()
 ```
+注意：
+- 一般每个Module会对应一个Client的JS渲染文件。Server提供接口。 全部由Client的JS生成
+- 部分模块是只有VIP才能使用的。 例如组织相关的。 保存页面时检查VIP即可。 即时VIP过期，也不影响正常查看。 
 
 ## Markdown module
 
