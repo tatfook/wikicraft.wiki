@@ -20,6 +20,14 @@
 - 部分模块是只有VIP才能使用的。 例如组织相关的。 保存页面时检查VIP即可。 即时VIP过期，也不影响正常查看。 
 - 例如组织作品提交，审核等：这些都有对应模块，不是网站基础功能。 所以有些模块有自己的数据库文件。
 
+## Wiki Mod 编码规范
+- 每个WIKI Mod支持0个，1个或多个Markdown指令。 
+- 每个WIKI Mod代码的代码需要统一放到目录`wiki/mod/[modname]` 下面。 例如: [mod package manager](https://github.com/tatfook/wikicraft/tree/master/www/wiki/mod/packages)
+- 每个Mod有一个`./main.lua`用于在服务器启动时注册markdown指令。 
+- 每个Mod的markdown指令放到`./markdown/cmd_[name].js`. 每个命令一个文件。 都派生自基类`cmd_base.js`
+   - 重载：`render(text)`, `renderEditor(text, mdDoc)`
+
+
 ## Markdown module
 
 ## lesson 课程模块
