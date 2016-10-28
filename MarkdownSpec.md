@@ -41,3 +41,7 @@
 ## org_header 模块
 ## org_stats 模块
 显示当前组织的统计信息。
+
+## package 模块
+NPL和Paracraft的package管理。 [[WikiModPackageManager]]
+ 
