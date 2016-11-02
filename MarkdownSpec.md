@@ -5,6 +5,10 @@
 除了模版，整个页面是由（自然语言+HTML+WIKI命令） 类似糖葫芦一样， 是一串下来的。 通过插入WIKI命令实现其中某一截的动态显示
 所有命令（模块）都提供编辑UI。
 
+参考：
+- https://github.com/ymcatar/gitbook-plugin-youtubex/blob/master/index.js
+- https://github.com/markdown-it/markdown-it/blob/master/docs/development.md
+
 ```
 [/template default]()
 [/org_header]()
