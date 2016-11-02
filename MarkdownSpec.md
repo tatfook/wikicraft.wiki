@@ -54,25 +54,50 @@ liyu@2016.11.2
 
 作品列表模块。
 ```
-[/works_list](title:"",type:"all/new/list",list:"",number:"")
-	title
-		列表的标题
+[/project_list](title:"",type:"",list:"",tag:"",number:"")
+	title：列表的标题
 	type
-		all
-			全部作品
-		new
-			最新作品
-		list
-			显示list中指定的作品
-	list
-		类型为list时，显示对应的内容，列表内容用唯一的作品名，使用逗号分隔
-	number
-		列表显示数量
+		all：全部作品
+		new：	最新更新
+		list：	显示list中指定的作品
+		follow：关注的作品列表
+		tag：关键字模式
+	list：类型为list时，显示对应的内容，列表内容用唯一的作品名，使用逗号分隔
+	tag：匹配的关键字内容，用逗号分割
+	number：显示数量
 ```
 
 示例：
 ```
-[/works_list](title:"最近更新",type:"new",list:"",number:"3")
+[/works_list](title:"最近更新",type:"new",list:"",tag:"",number:"3")
 ```
 ![](https://cloud.githubusercontent.com/assets/22001356/19915327/79fbdb2a-a0ec-11e6-81d9-13645d667408.png)
- 
+
+## 计数器
+liyu@2016.11.2
+```
+[/count](title:"",type:"")
+	title：计数器的标题
+	type
+		project：包含的作品数
+		follow：关注的内容数量
+		fans：收藏者数量
+		member：成员数量
+		submit：提交作品数量
+```
+
+## 评论
+liyu@2016.11.2
+
+为页面添加一个留言评论的功能
+页面作者可以删除全部
+提交者可以删除自己的
+```
+[/comment](allow:”“)
+	state
+		all：全部人可用
+		mumber：会员可用
+		none：仅显示已有内容，关闭回复
+```
+
+## 提交项目到组织
