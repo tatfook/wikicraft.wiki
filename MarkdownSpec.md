@@ -116,10 +116,10 @@ liyu@2016.11.2
 
 ## 申请加入组织
 liyu@2016.11.2
-向
+自动模式不需要审核，手动模式，组织管理员会收到提醒，需要点击确认是同意还是拒绝。
 
 ```
-[/submit_organization](verify:"")
+[/join_organization](verify:"")
  verify
   auto：自动同意
   manual：手动审核
