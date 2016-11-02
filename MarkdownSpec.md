@@ -47,6 +47,7 @@ NPL和Paracraft的package管理。 [[WikiModPackageManager]]
 
 ## works_list模块
 作品列表模块。
+```
 [/works_list](title:"",type:"all/new/list",list:"",number:"")
 	title
 		列表的标题
@@ -61,5 +62,6 @@ NPL和Paracraft的package管理。 [[WikiModPackageManager]]
 		类型为list时，显示对应的内容
 	number
 		列表显示数量
+```
 ![](https://cloud.githubusercontent.com/assets/22001356/19915327/79fbdb2a-a0ec-11e6-81d9-13645d667408.png)
  
