@@ -63,5 +63,9 @@ NPL和Paracraft的package管理。 [[WikiModPackageManager]]
 	number
 		列表显示数量
 ```
+```
+示例：
+[/works_list](title:"最近更新",type:"new",list:"",number:"3")
+```
 ![](https://cloud.githubusercontent.com/assets/22001356/19915327/79fbdb2a-a0ec-11e6-81d9-13645d667408.png)
  
