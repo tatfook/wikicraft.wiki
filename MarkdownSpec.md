@@ -46,6 +46,8 @@
 NPL和Paracraft的package管理。 [[WikiModPackageManager]]
 
 ## works_list模块
+liyu@2016.11.2
+
 作品列表模块。
 ```
 [/works_list](title:"",type:"all/new/list",list:"",number:"")
