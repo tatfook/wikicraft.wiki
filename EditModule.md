@@ -52,14 +52,14 @@ wikimod默认目录为/wiki/js/mod/,即使用@开头的wiki模块命令均在此
 ```
 
 ## 自定义模块渲染函数
-使用config.setWikiModuleRender注册angular控制器, 示例代码:
-···
-config.setWikiModuleRender(moduleName, function(cmdName, moduleParams, render){
-    /* code */
-    var htmlResult = "<div>self module render fucntion example</div>"
-    render(htmlResult);   // 此函数为真正渲染函数，之所以传入手动调用，因为需要使用angular相关机制，以预留动态加载控制器等时机。
-})
-···
+使用config.setWikiModuleRender注册angular控制器, 示例代码:  
+```
+    config.setWikiModuleRender(moduleName, function(cmdName, moduleParams, render){
+        /* code */
+        var htmlResult = "<div>self module render fucntion example</div>"
+        render(htmlResult);   // 此函数为真正渲染函数，之所以传入手动调用，因为需要使用angular相关机制，以预留动态加载控制器等时机。
+    })
+```
 注意：使用自定义模块渲染函数，在编辑页面需保证已设置否则体现无法使用！！！
 
 ## 编辑与视图双向通信
