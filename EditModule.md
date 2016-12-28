@@ -1,1 +1,6 @@
-hello world
+## 模块使用格式
+```
+ ```cmdName
+   moduleName
+ ```
+```
