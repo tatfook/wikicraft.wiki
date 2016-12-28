@@ -1,5 +1,6 @@
 - [[Home]]
   - [模块说明](MarkdownSpec)
+  - [模块编写](EditModule)
 - 模块
   - [[WikiModPackageManager]]
   - [[WikiModWorld]]
