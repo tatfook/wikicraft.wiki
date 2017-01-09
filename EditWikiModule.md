@@ -66,7 +66,7 @@ wikimod默认目录为/wiki/js/mod/,即使用@开头的wiki模块命令均在此
 当模块配置参数较多时，记忆参数使用变得困难，这时需模块编写者提供模块配置参数表单视图供使用者填写完成模块配置。在编辑模式，当鼠标放入模块视图内将会选中文本编辑器对应的wiki命令块，模块编写者也使用自定义标签属性wikimodparamskey="paramKay"细化到选中对应模块参数行，同时在模块视图上方会出现操作栏(编辑，删除，隐藏三个按钮),当点击删除时会自动删除该模块，点击隐藏会隐藏操作栏，点击编辑会重绘模块并将渲染参数wikiBlock.viewEdit=true,编写者可根据此参数提供模块参数表单编辑视图，以简化使用。当提供模块参数表单编辑视图提交表单时需调用 wikiBlock.applyModParams(modParams)此函数同步模块参数到文本编辑器并再次重绘新视图。
 
 ## example
-具体代码位于:www/wiki/js/mod/exmaple 目录内
+具体代码位于:www/wiki/js/mod/exmaple 目录内  
 example/js/example.js  示例模块js代码
 ```
 define(['app', 'text!wikimod/example/page/example.page'], function (app, htmlContent) {
