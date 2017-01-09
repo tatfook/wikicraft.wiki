@@ -23,7 +23,7 @@ wikimod默认目录为/wiki/js/mod/,即使用@开头的wiki模块命令均在此
     ## render.js
     define([], function() {
         return {
-            render: function(cmdName, moduleParams){
+            render: function(wikiBlock){
                  return "<div>edit module example</div>"
             }
         }
@@ -39,11 +39,11 @@ wikimod默认目录为/wiki/js/mod/,即使用@开头的wiki模块命令均在此
 ```
     ## render.js
     define(['app], function(app) {
-        function registerController(cmdName, moduleParams) {
+        function registerController(wikiBlock) {
              app.registerController("testCtrl", function($scope) {/*xxx*/});
         }
         return {
-            render: function(cmdName, moduleParams){
+            render: function(wikiBlock){
                  registerContrller(cmdName, moduleParams);
                  return "<div ng-controller='testCtrl'>edit module example</div>"
             }
@@ -54,13 +54,16 @@ wikimod默认目录为/wiki/js/mod/,即使用@开头的wiki模块命令均在此
 ## 自定义模块渲染函数
 使用config.setWikiModuleRender注册angular控制器, 示例代码:  
 ```
-    config.setWikiModuleRender(moduleName, function(cmdName, moduleParams, render){
+    config.setWikiModuleRender(moduleName, function(wikiBlock){
         /* code */
         var htmlResult = "<div>self module render fucntion example</div>"
-        render(htmlResult);   // 此函数为真正渲染函数，之所以传入手动调用，因为需要使用angular相关机制，以预留动态加载控制器等时机。
+        wikiBlock.render(htmlResult);   // 此函数为真正渲染函数，之所以传入手动调用，因为需要使用angular相关机制，以预留动态加载控制器等时机。
     })
 ```
 注意：使用自定义模块渲染函数，在编辑页面需保证已设置否则体现无法使用！！！
 
 ## 编辑与视图双向通信
-实现待定。。。
+当模块配置参数较多时，记忆参数使用变得困难，这时需模块编写者提供模块配置参数表单视图供使用者填写完成模块配置。在编辑模式，当鼠标放入模块视图内将会选中文本编辑器对应的wiki命令块，模块编写者也使用自定义标签属性wikimodparamskey="paramKay"细化到选中对应模块参数行，同时在模块视图上方会出现操作栏(编辑，删除，隐藏三个按钮),当点击删除时会自动删除该模块，点击隐藏会隐藏操作栏，点击编辑会重绘模块并将渲染参数wikiBlock.viewEdit=true,编写者可根据此参数提供模块参数表单编辑视图，以简化使用。当提供模块参数表单编辑视图提交表单时需调用 wikiBlock.applyModParams(modParams)此函数同步模块参数到文本编辑器并再次重绘新视图。
+
+## example
+
