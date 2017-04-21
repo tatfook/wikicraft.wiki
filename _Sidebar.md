@@ -1,6 +1,7 @@
 - [[Home]]
   - [模块说明](MarkdownSpec)
   - [wiki命令模块编写](EditWikiModule)
+  - [[KeepWorkIntro]]
 - 模块
   - [[WikiModPackageManager]]
   - [[WikiModWorld]]
