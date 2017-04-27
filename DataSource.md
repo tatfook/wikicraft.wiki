@@ -5,8 +5,8 @@
 在之前的方案中， 我们对数据源的存储方式如下
 1. 每个用户在用户设置中可以设置多个数据源（API URL和对应的Personal Access Token）.
 2. 用户选择一个默认的数据源来存储所有的网站： 用户的网站路径在数据源中的位置是固定的：
-   - KeepWork默认：http://git.keepwork.com/gitlab_[username]/keepworkdatasource/[username]/[sitename]/[pagename]
-   - 第三方github/gitlab：baseurl/[username]/keepworkdatasource/[username]/[sitename]/[pagename]
+   - KeepWork默认：`http://git.keepwork.com/gitlab_[username]/keepworkdatasource/[username]/[sitename]/[pagename]`
+   - 第三方github/gitlab：`baseurl/[username]/keepworkdatasource/[username]/[sitename]/[pagename]`
 
 我们希望调整后，与目前的默认keepwork存储是兼容的。 但是要支持单网站数据源以及路径可单独设置。
 这样做的目的是
@@ -51,4 +51,12 @@
 2 未来对于所有Keepworkdatasource/images url的请求，方便我们做缓存或CDN加速。
 3 用户网站全部是代码，占用空间小， 方便备份，打包。 
 
-这个调整比较大， 希望可以在1-2周内优先完成。
+### 私有化项目 展望
+项目私有化，需要Copy内容到一个私有仓库， 之前的图片URL无法私有化了。 所以要建议用户在创建项目时就确定是否是私有化的项目。 
+开始， 我们甚至可以禁止用户将公有项目变成私有的，必须新建私有项目。 私有化项目中上传的图片也是私有的。 
+
+### 多人编辑 展望
+多人编辑主要看personal access token. 默认数据源都是存在一起的。 只能统一处理。 如果用户需要单个项目多人编辑，需要指定独立的git repository路径。
+
+#### Dev Plan
+这个调整比较大， 1期，可以不做任何功能， 只是逻辑上先按照上面的来。 
