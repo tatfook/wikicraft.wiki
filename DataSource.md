@@ -27,7 +27,6 @@
    - `[username]/keepwork_[sitename]/[pagename]`, 如果再次公有化， 这个路径也不会变了。 
 - CNAME: 0个，一个或多个
 
-> 可以将用户的所有网站的这个信息，记录到一条数据中，方便获得网站列表。
 
 ### 访问网站
 对于正常访问网站， 需要先请求网站的[username+project]信息， 获得API-URL, 数据源类型， 数据源下的存储路径， 如果是私有项目，还要access token. 
