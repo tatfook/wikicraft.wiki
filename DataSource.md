@@ -24,7 +24,7 @@
    - 如果为空，则和目前一样：`[username]/keepworkdatasource/[username]/[sitename]/[pagename]`
    - 否则，可以指定：`[username]/[repo_name]/[sub_path(s)]`, 注意对于多人编辑，这里的username可能不是用户自己
 - 是否为私有： boolean， 默认为公有. 私有项目的存储路径一定不是空. 一般默认是
-   - `[username]/keepwork_[sitename]/[pagename]`, 如果再次公有化， 这个路径也不会变了。 
+   - `http://git.keepwork.com/gitlab_[username]/keepwork_[sitename]/[pagename]`, 如果再次公有化， 这个路径也不会变了。 
 - CNAME: 0个，一个或多个
 
 
