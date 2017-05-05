@@ -3,6 +3,7 @@
   - [wiki命令模块编写](EditWikiModule)
   - [[KeepWorkIntro]]
   - [[DataSource]]
+  - [[DeployGuide]]
 - 模块
   - [[WikiModPackageManager]]
   - [[WikiModWorld]]
