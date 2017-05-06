@@ -4,6 +4,7 @@
   - [[KeepWorkIntro]]
   - [[DataSource]]
   - [[DeployGuide]]
+  - [[DataSearch]]
 - 模块
   - [[WikiModPackageManager]]
   - [[WikiModWorld]]
