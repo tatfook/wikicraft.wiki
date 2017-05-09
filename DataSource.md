@@ -65,3 +65,9 @@
 - 图片上传，对于有数据源路径的项目要存到/images下。 
 
 后面私有化， 多人编辑等具体策划文档。
+
+## 数据源服务器配置
+### gitlab数据源配置实例
+编辑配置文件/etc/gitlab/gitlab.rb(默认路径), 做如下更改(存在替换，不存在添加):
+- external_url 'http://git.keepwork.com'    # 将external_url 改为服务器的访问地址
+- nginx['custom_gitlab_server_config'] = "location ~ ^/[^a][^p][^i].*\\.md$ {\n proxy_cache gitlab;\n proxy_pass  http://gitlab-workhorse; \n add_header Access-Control-Allow-Origin '*';\n}\n"   # 增加前端对文件的跨域访问
