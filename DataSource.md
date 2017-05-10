@@ -71,3 +71,32 @@
 编辑配置文件/etc/gitlab/gitlab.rb(默认路径), 做如下更改(存在替换，不存在添加):
 - external_url 'http://git.keepwork.com'    # 将external_url 改为服务器的访问地址
 - nginx['custom_gitlab_server_config'] = "location ~ ^/[^a][^p][^i].*\\.md$ {\n proxy_cache gitlab;\n proxy_pass  http://gitlab-workhorse; \n add_header Access-Control-Allow-Origin '*';\n}\n"   # 增加前端对文件的跨域访问
+
+### keepwork nginx配置实例
+添加nginx虚拟主机配置
+```
+# dev 测试环境配置
+server {
+        listen 80;
+        server_name dev.keepwork.com *.dev.keepwork.com;
+
+        location / {
+                proxy_pass http://127.0.0.1:8900;
+                include proxy_params;
+        }
+}
+# 正式环境配置
+server {
+       listen 80;
+       server_name ~ .*;
+
+       if ($host = "www.keepwork.com") {
+               rewrite ^(.*) http://keepwork.com$1 permanent;
+       }
+
+       location / {
+               proxy_pass http://127.0.0.1:8099;
+               include proxy_params;
+       }
+}
+```
