@@ -67,6 +67,7 @@ KEEPWORK["config"] = {
 }
 
 ```
+**clientID的配置在前端app.js文件配置，均采用标准的oauth2认证，详细配置参考相关代码**
 
 ## 启动服务器
 目前在252上运行了3个KeepWork WebServer，分别为keepwork.com(正式环境), test.keepwork.com(测试环境), dev.keepwork.com(开发环境)
