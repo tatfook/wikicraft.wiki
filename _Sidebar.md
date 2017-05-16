@@ -11,7 +11,7 @@
   - [[WikiModOrg]]
   - [[WikiModLesson]]
   - [[WikiModVideo]]
-- [需求](product)
+- [需求](需求)
   - [用户首页](用户首页)
 - [详设](详设)
 - [接口](接口)
