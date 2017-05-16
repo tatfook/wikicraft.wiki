@@ -6,10 +6,19 @@ keepwork 建站平台
 ## 团队建设
 
 ## 文档
-由于keepwok是以markdown句法编写站点，项目文档主要以markdown格式书写
+由于keepwok是以markdown句法编写站点页面，所以项目文档主要以markdown格式书写暂存于github，后续待keepwork完善后转移至keepwork上。
 
 ## 项目短词注解
+username - 用户名, keepwork账号名  
+sitename - 站点名，keepwork站点的名称，非站点显示名  
+pagename - 页面名，站点页面名称  
+url，pagepath - 页面key(标识符)  
+数据源 - git服务器，用来存贮用户页内容，  常见类型git数据源有github，gitlab  
 
 ## 工具
+markdownpad - markdown文本编辑器，用于编辑离线文档  
+webstorm - 前端开发工具  
+vs2017 - 全栈开发工具  
 
 ## 参考
+- [bootstrap-treeview 树形组件](https://github.com/jonmiles/bootstrap-treeview) 
