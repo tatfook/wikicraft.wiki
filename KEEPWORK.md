@@ -16,9 +16,10 @@ url，pagepath - 页面key(标识符)
 数据源 - git服务器，用来存贮用户页内容，  常见类型git数据源有github，gitlab  
 
 ## 工具
-markdownpad - markdown文本编辑器，用于编辑离线文档  
-webstorm - 前端开发工具  
 vs2017 - 全栈开发工具  
+webstorm - 前端开发工具
+markdownpad - markdown文本编辑器，用于编辑离线文档  
+  
 
 ## 参考
 - [bootstrap-treeview 树形组件](https://github.com/jonmiles/bootstrap-treeview) 
