@@ -91,6 +91,8 @@ cd /root/wikicraft/
 
 ## GitLab 数据源规则
 
+## CDN 原则
+
 测试状态可以这样配置。 qiankunew.com 作为CDN域名， keepwork.com作为源站(或直接用IP)。等测试完毕，再反过来， keepwork作为CDN域名， qiankunew.com 作为源站域名。
 
 网宿CDN CNAME与规则配置 (按优先级如下)：
@@ -103,7 +105,14 @@ cd /root/wikicraft/
 - *.qiankunew.com  --> *.keepwork.com（121.14.117.252）
    同上
 
-## CDN 原则
+```
+dev.qiankunew.com.	IN CNAME	dev.qiankunew.com.wswebpic.com.
+git.qiankunew.com.	IN CNAME	git.qiankunew.com.wswebpic.com.
+.qiankunew.com.	IN CNAME	wsall.qiankunew.com.wswebpic.com.
+qiankunew.com.	IN CNAME	qiankunew.com.wswebpic.com.
+```
+
+
 
 ## Server Usage
 - 121.14.117.251    os.keepwork.com （测试）
