@@ -5,6 +5,8 @@
   - [[DataSource]]
   - [[DeployGuide]]
   - [[DataSearch]]
+  - [[TestDeploy]]
+  - [测试手册](TestGuide)
 - 模块
   - [[WikiModPackageManager]]
   - [[WikiModWorld]]
