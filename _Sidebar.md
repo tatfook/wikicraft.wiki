@@ -3,7 +3,7 @@
   - [wiki命令模块编写](EditWikiModule)
   - [[KeepWorkIntro]]
   - [[DataSource]]
-  - [[DeployGuide]]
+  - [运营手册](DeployGuide)
   - [[DataSearch]]
   - [[TestDeploy]]
   - [测试手册](TestGuide)
