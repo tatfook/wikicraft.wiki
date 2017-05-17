@@ -91,6 +91,19 @@ cd /root/wikicraft/
 
 ## GitLab 数据源规则
 
+测试状态可以这样配置。 qiankunew.com 作为CDN域名， keepwork.com作为源站(或直接用IP)。等测试完毕，再反过来， keepwork作为CDN域名， qiankunew.com 作为源站域名。
+
+网宿CDN CNAME与规则配置 (按优先级如下)：
+- git.qiankunew.com   -->   git.keepwork.com （121.14.117.253）
+  正则表达式：1. 包含/raw/master的缓存5分钟  2. /raw/的永久缓存   3. 其它全部不缓存
+- dev.qiankunew.com ---> dev.keepwork.com（121.14.117.252）
+   正则表达式：全部不缓存 （用于内部测试）
+- qiankunew.com  --> keepwork.com（121.14.117.252）
+   正则表达式：1. 无后缀的全部不缓存。 2. js,css后缀无?文件缓存10mins   3. 文件后面有?bust=或?ver=（包含？的内容缓存1年）  4. 其他文件缓存10分钟 
+- *.qiankunew.com  --> *.keepwork.com（121.14.117.252）
+   同上
+
+## CDN 原则
 
 ## Server Usage
 - 121.14.117.251    os.keepwork.com （测试）
