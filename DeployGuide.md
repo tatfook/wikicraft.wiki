@@ -97,7 +97,10 @@ cd /root/wikicraft/
 
 网宿CDN CNAME与规则配置 (按优先级如下)：
 - git.qiankunew.com   -->   git.keepwork.com （121.14.117.253）
-  正则表达式：1. 包含/raw/master的缓存5分钟  2. /raw/的永久缓存   3. 其它全部不缓存
+  正则表达式：
+   1. 包含/raw/master的缓存5分钟  
+   2. 只包含/raw/的缓存1年
+   3. 其它全部不缓存
 - dev.qiankunew.com ---> dev.keepwork.com（121.14.117.252）
    正则表达式：全部不缓存 （用于内部测试）
 - qiankunew.com  --> keepwork.com（121.14.117.252）
