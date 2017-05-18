@@ -101,7 +101,10 @@ cd /root/wikicraft/
 - dev.qiankunew.com ---> dev.keepwork.com（121.14.117.252）
    正则表达式：全部不缓存 （用于内部测试）
 - qiankunew.com  --> keepwork.com（121.14.117.252）
-   正则表达式：1. 无后缀的全部不缓存。 2. js,css后缀无?文件缓存10mins   3. 文件后面有?bust=或?ver=（包含？的内容缓存1年）  4. 其他文件缓存10分钟 
+   正则表达式：
+    1. 无后缀的全部不缓存。 
+    2. 所有有后缀的文件并且后面有?bust=或?ver=（包含？的内容缓存1年）,不限于`js,css,png,jpg,svg,woff2`
+    3. 其他文件缓存10分钟 
 - *.qiankunew.com  --> *.keepwork.com（121.14.117.252）
    同上
 
