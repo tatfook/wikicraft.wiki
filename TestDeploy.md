@@ -12,7 +12,18 @@
 -  keepwork same js without bust
 -  keepwork same css without bust
 
-## 部署CDN测试
+### 测试方案
+> http://test.qiankunew.com/wiki/testcdn
+
+如果有`Age:1`表示缓存了, `X-Via`表示CDN节点
+```
+Response Headers:
+  Age:1
+  Cache-Control:max-age=240000
+  X-Via:1.1 dongchaozhou12:6 (Cdn Cache Server V2.0)
+```
+
+### 部署CDN测试
 当部署实际CDN到keepwork.com时，需要先用本机Hosts文件测试，通过后，再配置运营商的DNS服务器。
 ```
 第1:使用文本文档等文本编辑工具打开C:\WINDOWS\system32\drivers\etc\hosts文件，添加域名与IP的映射,如下：
