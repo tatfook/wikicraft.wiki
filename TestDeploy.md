@@ -13,7 +13,10 @@
 -  keepwork same css without bust
 
 ### 测试方案
-> http://test.qiankunew.com/wiki/testcdn
+> http://test.qiankunew.com/wiki/testcdn  
+>可能会遇到的问题:   
+>首次访问后，后面发起的包含etag的请求无论请求多少次，都不会引起缓存。  
+>首次访问后，再发起一个不包含etag的请求，才会缓存。 后面发起的etag 304，也会走CDN
 
 如果有`Age:1`表示缓存了, `X-Via`表示CDN节点
 ```
