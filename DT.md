@@ -1,2 +1,3 @@
 ## 已修改需测试issue
-1. 
+- issue305
+- issue324
