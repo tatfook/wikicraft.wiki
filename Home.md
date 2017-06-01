@@ -11,6 +11,7 @@
 
 ## 最新需求：
   - [[组织相关|OrgDesign]]
+  - [[十方知识库Mod|PWikiModDesign]]
 
 ### Change Log
 2017.5.15
