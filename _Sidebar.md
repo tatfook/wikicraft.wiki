@@ -23,6 +23,7 @@
 - [详设](详设)
   - [数据源](数据源)
 - [接口](接口)
+  - [Paracraft使用接口](接口_Paracraft用到的接口)
 - [测试](测试)
 - [TODO](TODO)
   - [WXA](WXA_TODO)
