@@ -2,6 +2,7 @@
 
 ## keepwork
 登录接口：/api/wiki/models/user/login
+世界记录接口：/api/mod/worldshare/models/worlds
 
 ## gitlab
 - 仓库文件列表：projects/{_projectId}/repository/tree
