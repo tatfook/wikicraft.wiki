@@ -20,3 +20,4 @@
 - 获取文件(RAW)：{dataSourceUsername}/{worldName}/raw/master
 - 获取所有Project：projects
 - 新增Project：projects
+- 删除Project(DELETE)：projects/{_projectId}
