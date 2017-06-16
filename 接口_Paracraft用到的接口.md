@@ -12,12 +12,21 @@
 
 ## gitlab
 - 仓库文件列表：projects/{_projectId}/repository/tree
+> http://git.keepwork.com/help/api/repositories.md#list-repository-tree
 - 提交历史：projects/{_projectId}/repository/commits
+> http://git.keepwork.com/help/api/commits.md#list-repository-commits
 - 上传文件(PUT)：projects/{_projectId}/repository/files
+> http://git.keepwork.com/help/api/repository_files.md#create-new-file-in-repository
 - 更新文件(POST)：projects/{_projectId}/repository/files
+> http://git.keepwork.com/help/api/repository_files.md#update-existing-file-in-repository
 - 删除文件(DELETE)：projects/{_projectId}/repository/files
+> http://git.keepwork.com/help/api/repository_files.md#delete-existing-file-in-repository
 - 获取文件(Get)：projects/{_projectId}/repository/files
+> http://git.keepwork.com/help/api/repository_files.md#get-file-from-repository
 - 获取文件(RAW)：{dataSourceUsername}/{worldName}/raw/master
 - 获取所有Project：projects
+> http://git.keepwork.com/help/api/projects.md#list-projects
 - 新增Project：projects
+> http://git.keepwork.com/help/api/projects.md#list-projects
 - 删除Project(DELETE)：projects/{_projectId}
+> http://git.keepwork.com/help/api/projects.md#list-projects
