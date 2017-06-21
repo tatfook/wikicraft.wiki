@@ -27,5 +27,6 @@ master <-->keepwork.com       (测试后，发布最近的test.keepwork.com的�
 ### 核心开发组名单
 核心开发组负责`dev-->master`的合并
 - WuXiangan(XiaoYao)
-
+简单Mod功能合并(注意不要将dev上的其它临时修改合并到Master上)
+- Big (Onedou)
 
