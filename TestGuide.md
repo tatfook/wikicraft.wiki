@@ -4,7 +4,7 @@
 - 核心开发直接用dev branch开发并随时提交代码。 如果改动很大，无法1周内完成测试，需要建立自己的分支。
 - 每个Mod团队可以建立自己的分支，或Fork项目并发送Pull request. 开发完成将改动首先合并到dev分支。
 - 开发者需要将提交到dev branch上需要自己与测试人员测试的内容整理为Issue放到[`project->review/QA`](https://github.com/tatfook/wikicraft/projects/2)栏目下
-- 开发者完成dev环境的测试后，联系`核心开发人员`，合并代码并进入如下测试流程
+- 开发者完成dev环境的测试后，联系`核心开发组`人员，合并代码并进入如下测试流程
 
 ```
 dev    <-->dev.keepwork.com   (随时发布，without bundle)
