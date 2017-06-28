@@ -112,7 +112,7 @@ cd /root/wikicraft/
 - *.qiankunew.com  --> *.keepwork.com（121.14.117.252）
    同上
 
-🆕 新增原则：
+### 🆕 新增原则：
 - update.keepwork.com -->   *.page不缓存， 所有其它内容全部缓存1年, 
 - ps.keepwork.com  --> 内容全部缓存1年
 - ps1.keepwork.com  --> 同上
