@@ -112,6 +112,15 @@ cd /root/wikicraft/
 - *.qiankunew.com  --> *.keepwork.com（121.14.117.252）
    同上
 
+🆕 新增原则：
+- update.keepwork.com -->   *.page不缓存， 所有其它内容全部缓存1年, 
+- ps.keepwork.com  --> 内容全部缓存1年
+- ps1.keepwork.com  --> 同上
+- ps2.keepwork.com  --> 同上
+- ps3.keepwork.com  --> 同上
+- ps4.keepwork.com  --> 同上
+- ps5.keepwork.com  --> 同上
+
 ```
 dev.qiankunew.com.	IN CNAME	dev.qiankunew.com.wswebpic.com.
 git.qiankunew.com.	IN CNAME	git.qiankunew.com.wswebpic.com.
