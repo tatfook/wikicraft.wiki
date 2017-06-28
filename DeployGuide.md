@@ -89,7 +89,7 @@ git pull origin master   # 拉取maste分支   冲突可直接重置 git reset -
 ```
 
 ## 日志
-不同环境有自己的日志文件, 开发(dev_log.log), 测试(test_log.log), 正式(rls_log.log).重启程序会将旧的日志文件备份到log/env_log_datetime.log (env为环境简写dev,test,rls, datetime为%Y-%m-%d_%H_%M_%S.log)
+不同环境有自己的日志文件, 开发(dev_log.log), 测试(test_log.log), 正式(rls_log.log). 重启程序会将旧的日志文件备份到log/env_log_datetime.log (env为环境简写dev,test,rls, datetime为%Y-%m-%d_%H_%M_%S.log), 并将日志文件中<runtime错误日志追加至log/env_error.log文件中
 - nginx日志: `/var/log/nginx`
 - keepwork.com日志: `/root/wikicraft/rls_log.log`
 - test.keepwork.com日志:`/root/wikicraft/test_log.log`
