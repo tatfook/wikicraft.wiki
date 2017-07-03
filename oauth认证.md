@@ -15,6 +15,48 @@
 > code           认证码   
 > client_secret  应用程序申请的secret  
 
+
+## 可信任客户端授权
+### 基本流程
+1. 客户端通过用户名密码登录keepwork获取keepwork的token
+2. 客户端通过keepwork的token获取Oauth的认证码authCode
+3. 客户端将authcode作为自己服务器的登录凭证，发给客户端服务器，客户端服务器通过authcode向keepwork请求认证oauth_token
+4. 客户端服务器获取keepwork的认证oauth_token表明用户keepwork登录成功，可返回自己的token给用户
+
+### api接口
+```
+# 登录接口
+url: http://keepwork.com/api/wiki/models/user/login
+param: {
+    "username":"keepwork username",
+    "password":"keepwork passwork",
+}
+result: {
+    "token":"keepwork token"
+}
+
+# 获取认证码接口
+url: http://keepwork.com/api/wiki/models/oauth/agreeOauth
+param: {
+    "username":"keepwork username",
+    "clientId":"oauth client id",
+}
+result: {
+    "code":"oauth code",
+}
+
+# 获取oauth token接口
+url: http://keepwork.com/api/wiki/models/oauth/getTokenByCode
+param: {
+    "code":"oauth code",
+    "client_id": "oauth client id",
+    "client_secret": "oauth client secret",
+}
+result: {
+    "token":"oauth token"
+}
+```
+
 ## 示例
 ```
     ```@example/js/oauth
