@@ -16,7 +16,7 @@
 > client_secret  应用程序申请的secret  
 
 
-## 可信任客户端授权
+## 可信任客户端授权(不弹浏览器的用户授权页面实现方式)
 ### 基本流程
 1. 客户端通过用户名密码登录keepwork获取keepwork的token
 2. 客户端通过keepwork的token获取Oauth的认证码authCode
