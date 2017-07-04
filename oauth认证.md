@@ -30,8 +30,8 @@
 ### 基本流程
 1. 客户端通过用户名密码登录keepwork获取keepwork的token
 2. 客户端通过keepwork的token获取Oauth的认证码authCode
-3. 客户端将authcode作为自己服务器的登录凭证，发给客户端服务器，客户端服务器通过authcode向keepwork请求认证oauth_token
-4. 客户端服务器获取keepwork的认证oauth_token表明用户keepwork登录成功，可返回自己的token给用户，也可以直接将TCP长连接看作（例如游戏服务器）。
+3. 客户端将authcode作为自己服务器的登录凭证，发给第三方服务器，第三方服务器通过authcode向keepwork请求认证oauth_token
+4. 第三方服务器获取keepwork的认证oauth_token表明用户keepwork登录成功，可返回第三方自己的token给用户，也可以直接将TCP长连接认为已经认证（例如游戏服务器）。
 
 ### api接口
 ```
