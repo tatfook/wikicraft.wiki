@@ -26,6 +26,8 @@
 - 第一个是KeepWork Token（相当于是浏览器的session）,这个Token权利很大，不可以发给第三方服务器。
 - Client在向KeepWork服务器申请OAuth Code时，需要KeepWork Token。
 - Client通过OAuth Code，向第三方服务器认证（此时不要发KeepWork Token给第三方服务器）. 
+- 我们对第三方服务器只提供OAuth接口的登录API是可以没有IP限制的。 所以至少黑客无法不断的用一个IP去试我们的用户名和密码。
+- 不要随便在第三方程序中输入用户名密码是用户的常识， 但是既然我们的需求是用户可以直接客户端登录， 那么只能靠用户去信任第三方登录器（像信任Chrome浏览器一样的信任）， 就好像有些人不信任360浏览器一样，因为原则上浏览器的开发者是可以有用户所有Token以及用户密码的。
 
 ### 基本流程
 1. 客户端通过用户名密码登录keepwork获取keepwork的token
