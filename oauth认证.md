@@ -22,11 +22,16 @@
 
 
 ## 可信任客户端授权(不弹浏览器的用户授权页面实现方式)
+因为客户端是需要模拟Chrome浏览器的行为。 所以这里实际有2个Token和一个Code。 
+- 第一个是KeepWork Token（相当于是浏览器的session）,这个Token权利很大，不可以发给第三方服务器。
+- Client在向KeepWork服务器申请OAuth Code时，需要KeepWork Token。
+- Client通过OAuth Code，向第三方服务器认证（此时不要发KeepWork Token给第三方服务器）. 
+
 ### 基本流程
 1. 客户端通过用户名密码登录keepwork获取keepwork的token
 2. 客户端通过keepwork的token获取Oauth的认证码authCode
 3. 客户端将authcode作为自己服务器的登录凭证，发给客户端服务器，客户端服务器通过authcode向keepwork请求认证oauth_token
-4. 客户端服务器获取keepwork的认证oauth_token表明用户keepwork登录成功，可返回自己的token给用户
+4. 客户端服务器获取keepwork的认证oauth_token表明用户keepwork登录成功，可返回自己的token给用户，也可以直接将TCP长连接看作（例如游戏服务器）。
 
 ### api接口
 ```
