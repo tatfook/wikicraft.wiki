@@ -3,8 +3,11 @@
 
 > 注意我们对KeepWork服务器的登录和注册等接口做了IP流量限制。 因此第三方服务器不可以直接调用登录API验证用户，会很快被封IP，所以只能通过OAuth接口验证用户。
 
+### 申请APP
+目前没有提供对外的OAuth APP 创建， 请联系KeepWork.com开发者（发Issues）
+
 ## Web应用认证流程
-- 申请应用程序clientId和clientSecret 
+- 申请应用程序clientId和clientSecret
 - 引导用户访问授权页面进行授权,   
   http://keepwork.com/wiki/oauth?response_type=code&client_id=1000000&redirect_uri=https%3A%2F%2Fclient%2Eexample%2Ecom
 > response_type    默认为code   必须  
