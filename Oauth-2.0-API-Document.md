@@ -14,7 +14,7 @@
 
 ## 接入流程
 1.【申请接入】[点击此链接](https://github.com/tatfook/wikicraft/issues/415) 在底部留言申请，我们将会尽快处理你的需求。    
-2.审核通过后，申请人/申请组织将收到一份含有AccessToken的机密邮件
+2.审核通过后，申请人/申请组织将收到一份含有AccessToken的机密邮件  
 3.用户通过 Keepwork Oauth2.0 验证流程图，如下：  
 ![](https://user-images.githubusercontent.com/3422640/27845721-33eb6126-6164-11e7-9c18-5b911e95b844.png)
 
