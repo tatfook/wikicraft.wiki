@@ -14,6 +14,7 @@
 
 ## 接入流程
 1.【申请接入】[点击此链接](https://github.com/tatfook/wikicraft/issues/415) 在底部留言申请，我们将会尽快处理你的需求。  
+2.审核通过后，申请人/申请组织将收到一份含有AccessToken的机密邮件
 2.用户通过 Keepwork Oauth2.0 验证流程图，如下：  
 ![](https://user-images.githubusercontent.com/3422640/27845721-33eb6126-6164-11e7-9c18-5b911e95b844.png)
 
@@ -23,7 +24,10 @@
 * 第三方服务器返回OAuthToken和第三方服务器Token给客户端，也可以直接将TCP长连接认证（例如游戏服务器）。
 
 3.第三方服务器通过OAuthCode换取OAuthToken的流程，如下：
-
+![](https://user-images.githubusercontent.com/3422640/27846119-8bbe2994-6167-11e7-84f0-235d08ff4498.png)
+* 客户端将OAuthCode发送过第三方服务器
+* 第三方服务器通过OAuthCode和AccessToken换取OAuthToken
+* 第三方服务器将OAuthToken保存在数据库，并返回给客户端
 
 ***
 
