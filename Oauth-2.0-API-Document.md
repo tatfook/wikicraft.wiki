@@ -13,9 +13,9 @@
 > 注：直接调用普通接口，现会受到Keepwork的严格限制，如：IP流量限制、每个IP每5分钟不能注册接口50次。如果第三方服务商使用普通接口登录，可能会出现IP被封的情况。
 
 ## 接入流程
-1.【申请接入】[点击此链接](https://github.com/tatfook/wikicraft/issues/415) 在底部留言申请，我们将会尽快处理你的需求。  
+1.【申请接入】[点击此链接](https://github.com/tatfook/wikicraft/issues/415) 在底部留言申请，我们将会尽快处理你的需求。    
 2.审核通过后，申请人/申请组织将收到一份含有AccessToken的机密邮件
-2.用户通过 Keepwork Oauth2.0 验证流程图，如下：  
+3.用户通过 Keepwork Oauth2.0 验证流程图，如下：  
 ![](https://user-images.githubusercontent.com/3422640/27845721-33eb6126-6164-11e7-9c18-5b911e95b844.png)
 
 * 用户通过客户端登录keepwork获取keepwork token
@@ -23,7 +23,7 @@
 * 客户端将OAuthCode发给第三方服务器
 * 第三方服务器返回OAuthToken和第三方服务器Token给客户端，也可以直接将TCP长连接认证（例如游戏服务器）。
 
-3.第三方服务器通过OAuthCode换取OAuthToken的流程，如下：
+4.第三方服务器通过OAuthCode换取OAuthToken的流程，如下：
 ![](https://user-images.githubusercontent.com/3422640/27846227-1faa3c4c-6168-11e7-8a15-e253222cfdfa.png)
 * 客户端将OAuthCode发送过第三方服务器
 * 第三方服务器通过OAuthCode和AccessToken换取OAuthToken
