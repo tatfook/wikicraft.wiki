@@ -41,11 +41,13 @@ keepwork接口使用http协议，其域名为 _api.keepwork.com_
 ![](https://user-images.githubusercontent.com/3422640/27847646-76180812-6171-11e7-842c-982609da6d20.png)
 
 ### 获取OAuthCode
-接口调用请求说明
+接口调用请求说明：
 
     http请求方式：GET
-    http://keepwork.com/wiki/oauth?response_type=code&client_id=1000000&redirect_uri=https%3A%2F%2Fclient%2Eexample%2Ecom
+    http://keepwork.com/wiki/oauth?response_type=code&client_id=YOURS&redirect_uri=YOURS
 
-
-
+参数说明：
+---------
+|   |   |
+---------
 ## Paracraft客户端接入
