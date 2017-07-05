@@ -34,7 +34,7 @@
 # 开发指南
 ## 接口域名说明
 keepwork 开放平台接口域名  
-keepwork接口使用http协议，其域名为_api.keepwork.com_
+keepwork接口使用http协议，其域名为 _api.keepwork.com_
 
 ## Web端接入
 
