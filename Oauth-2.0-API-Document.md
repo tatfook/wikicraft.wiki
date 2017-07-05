@@ -24,7 +24,7 @@
 * 第三方服务器返回OAuthToken和第三方服务器Token给客户端，也可以直接将TCP长连接认证（例如游戏服务器）。
 
 3.第三方服务器通过OAuthCode换取OAuthToken的流程，如下：
-![](https://user-images.githubusercontent.com/3422640/27846119-8bbe2994-6167-11e7-84f0-235d08ff4498.png)
+![](https://user-images.githubusercontent.com/3422640/27846227-1faa3c4c-6168-11e7-8a15-e253222cfdfa.png)
 * 客户端将OAuthCode发送过第三方服务器
 * 第三方服务器通过OAuthCode和AccessToken换取OAuthToken
 * 第三方服务器将OAuthToken保存在数据库，并返回给客户端
