@@ -2,12 +2,17 @@
   - Keepwork接口介绍
   - 接入流程
 + 开发指南
+  - 接口域名说明
+  - 服务器接入
+  - 网站接入
   - Paracraft客户端接入
-  - Web端接入
 
 ***
 
+
+
 # 开始接入
+
 ## Keepwork Oauth2.0 接口介绍
 相比严格审核的Keepwork普通接口，Keepwork Oauth2.0 可为第三方服务商提供一套更为**安全的账号验证机制**和更多的**接口操作频率**。
 > 注：直接调用普通接口，现会受到Keepwork的严格限制，如：IP流量限制、每个IP每5分钟不能注册接口50次。如果第三方服务商使用普通接口登录，可能会出现IP被封的情况。
@@ -31,10 +36,37 @@
 
 ***
 
+
+
 # 开发指南
+
 ## 接口域名说明
 keepwork 开放平台接口域名  
 keepwork接口使用http协议，其域名为 _api.keepwork.com_
+
+
+
+## 服务器接入
+### 获取AccessToken
+accessToken是Keepwork的全局唯一接口调用凭据，accessToken是Keepwork的全局唯一接口调用凭据。开发者需要进行妥善保存。accessToken的存储至少要保留512个字符空间。accessToken的有效期目前为2个小时，需定时刷新，重复获取将导致上次获取的accessToken失效。
+
+接口调用请求说明
+
+    http请求方式: GET
+    http://api.keepwork.com/wiki/token?grant_type=client_credential&client_id=CLIENT_ID&client_secret=CLENT_SECRET
+
+参数说明
+
+    |参数           |是否必须|说明
+    |grant_type    |是     |获取accessToken填写clientCredential
+    |client_id     |是     |第三方服务商唯一凭证
+    |client_secret |是     |第三方服务商唯一凭证密钥，即client_secret
+
+返回说明  
+正常情况下，Keepwork会返回下述JSON数据包给第三方服务商：
+
+    {"accessToken":"ACCESS_TOKEN","expiresIn":7200}
+
 
 ## 网站接入
 ### Keepwork登录流程，如下：
@@ -51,9 +83,11 @@ keepwork接口使用http协议，其域名为 _api.keepwork.com_
 
 参数说明：
 
-    |参数           |是否必须| 说明                                                     
+    |参数           |是否必须|说明
     |response_type |是     |填code
-    |client_id     |是     |为应用程序申请的clientId
+    |client_id     |是     |为应用程序申请的client_id
     |redirect_uri  |是     |Keepwork通过GET方式携带OAuthCode参数重定向至第三方服务商认证的页面(URL)
+
+
 
 ## Paracraft客户端接入
