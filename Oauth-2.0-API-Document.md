@@ -37,7 +37,15 @@ keepwork 开放平台接口域名
 keepwork接口使用http协议，其域名为 _api.keepwork.com_
 
 ## 网站接入
-### Keepwork登录
+### Keepwork登录流程，如下：
 ![](https://user-images.githubusercontent.com/3422640/27847448-2afc03fc-6170-11e7-9789-a1f17641a395.png)
+
+### 获取OAuthCode
+接口调用请求说明
+
+`http请求方式：GET`
+`http://keepwork.com/wiki/oauth?response_type=code&client_id=1000000&redirect_uri=https%3A%2F%2Fclient%2Eexample%2Ecom`
+
+
 
 ## Paracraft客户端接入
