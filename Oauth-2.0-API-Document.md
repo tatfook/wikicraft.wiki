@@ -13,7 +13,7 @@
 > 注：直接调用普通接口，现会受到Keepwork的严格限制，如：IP流量限制、每个IP每5分钟不能注册接口50次。如果第三方服务商使用普通接口登录，可能会出现IP被封的情况。
 
 用户通过 Keepwork Oauth2.0 验证流程图，如下：
-
+![](https://user-images.githubusercontent.com/3422640/27845721-33eb6126-6164-11e7-9c18-5b911e95b844.png)
 
 ## 接入流程
 1.【申请接入】[点击此链接](https://github.com/tatfook/wikicraft/issues/415) 在底部留言申请，我们将会尽快处理你的需求。  
