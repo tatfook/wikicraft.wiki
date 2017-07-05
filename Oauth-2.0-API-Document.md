@@ -48,7 +48,7 @@ keepwork接口使用http协议，其域名为 _api.keepwork.com_
 
 ## 服务器接入
 ### 获取AccessToken
-accessToken是Keepwork的全局唯一接口调用凭据，accessToken是Keepwork的全局唯一接口调用凭据。开发者需要进行妥善保存。accessToken的存储至少要保留512个字符空间。accessToken的有效期目前为2个小时，需定时刷新，重复获取将导致上次获取的accessToken失效。
+accessToken是Keepwork的全局唯一接口调用凭据。开发者需要进行妥善保存。accessToken的存储至少要保留512个字符空间。accessToken的有效期目前为2个小时，需定时刷新，重复获取将导致上次获取的accessToken失效。
 
 接口调用请求说明
 
@@ -68,13 +68,31 @@ accessToken是Keepwork的全局唯一接口调用凭据，accessToken是Keepwork
     {"accessToken":"ACCESS_TOKEN","expiresIn":7200}
 
 
+### 获取OAuthToken
+
+oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方服务商调用Keepwork开放接口，需要使用此凭证。
+
+接口调用请求说明：
+
+    http请求方式：GET
+    http://keepwork.com/api/wiki/models/oauth_app/getTokenByCode?client_id=xxx&code=xxx&client_secret=xxx
+
+参数说明：
+
+    |参数           |是否必须|说明
+    |code          |是     |在网站或客户端获取的OAuthToken
+    |client_id     |是     |第三方服务商唯一凭证
+    |client_secret |是     |第三方服务商唯一凭证密钥，即client_secret
+
+
+
 ## 网站接入
+
 ### Keepwork登录流程，如下：
 ![](https://user-images.githubusercontent.com/3422640/27847646-76180812-6171-11e7-842c-982609da6d20.png)
 
 ### 获取OAuthCode
-
-第三方网站在前端页面发起访问此接口
+开发者可以在第三方网站在前端页面发起访问此接口，获取OAuthCode凭证后换取OAuthToken
 
 接口调用请求说明：
 
