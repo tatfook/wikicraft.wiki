@@ -38,7 +38,7 @@ keepwork接口使用http协议，其域名为 _api.keepwork.com_
 
 ## 网站接入
 ### Keepwork登录流程，如下：
-![](https://user-images.githubusercontent.com/3422640/27847448-2afc03fc-6170-11e7-9789-a1f17641a395.png)
+![](https://user-images.githubusercontent.com/3422640/27847646-76180812-6171-11e7-842c-982609da6d20.png)
 
 ### 获取OAuthCode
 接口调用请求说明
