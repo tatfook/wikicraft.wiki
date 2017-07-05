@@ -47,10 +47,10 @@ keepwork接口使用http协议，其域名为 _api.keepwork.com_
     http://keepwork.com/wiki/oauth?response_type=code&client_id=YOURS&redirect_uri=YOURS
 
 参数说明：
-    |Tables         | Are           | Cool  |
-    | ------------- |:-------------:| -----:|
-    | col 3 is      | right-aligned | $1600 |
-    | col 2 is      | centered      |   $12 |
-    | zebra stripes | are neat      |    $1 |
+
+    |参数           |是否必须| 说明                                                     |
+    |response_type |是     |默认为code                                                |
+    |client_id     |是     |为应用程序申请的clientId                                    |
+    |redirect_uri  |是     |重定向url(用户授权后会重定向到此url并携带认证code) 必须其它参数可选|
 
 ## Paracraft客户端接入
