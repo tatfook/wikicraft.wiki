@@ -48,9 +48,9 @@ keepwork接口使用http协议，其域名为 _api.keepwork.com_
 
 参数说明：
 
-    |参数           |是否必须| 说明                                                     |
-    |response_type |是     |默认为code                                                |
-    |client_id     |是     |为应用程序申请的clientId                                    |
-    |redirect_uri  |是     |重定向url(用户授权后会重定向到此url并携带认证code) 必须其它参数可选|
+    |参数           |是否必须| 说明                                                     
+    |response_type |是     |默认为code                                                
+    |client_id     |是     |为应用程序申请的clientId                                    
+    |redirect_uri  |是     |重定向url(用户授权后会重定向到此url并携带认证code) 必须其它参数可选
 
 ## Paracraft客户端接入
