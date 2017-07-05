@@ -20,7 +20,7 @@
 * 用户通过客户端登录keepwork获取keepwork token
 * 客户端使用keepwork token换取OAuthCode
 * 客户端将OAuthCode发给第三方服务器
-* 第三方服务器返回OAuthCode和第三方服务器token给用户，也可以直接将TCP长连接认为已经认证（例如游戏服务器）。
+* 第三方服务器返回OAuthToken和第三方服务器Token给客户端，也可以直接将TCP长连接认证（例如游戏服务器）。
 
 3.第三方服务器通过OAuthCode换取OAuthToken的流程，如下：
 
