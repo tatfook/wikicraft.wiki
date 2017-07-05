@@ -43,8 +43,8 @@ keepwork接口使用http协议，其域名为 _api.keepwork.com_
 ### 获取OAuthCode
 接口调用请求说明
 
-`http请求方式：GET`
-`http://keepwork.com/wiki/oauth?response_type=code&client_id=1000000&redirect_uri=https%3A%2F%2Fclient%2Eexample%2Ecom`
+    http请求方式：GET
+    http://keepwork.com/wiki/oauth?response_type=code&client_id=1000000&redirect_uri=https%3A%2F%2Fclient%2Eexample%2Ecom
 
 
 
