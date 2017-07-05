@@ -32,6 +32,10 @@
 ***
 
 # 开发指南
-## Paracraft客户端接入
+## 接口域名说明
+keepwork 开放平台接口域名  
+keepwork接口使用http协议，其域名为_http://api.keepwork.com_
 
 ## Web端接入
+
+## Paracraft客户端接入
