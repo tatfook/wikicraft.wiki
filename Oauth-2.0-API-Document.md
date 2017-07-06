@@ -74,10 +74,12 @@ accessToken是Keepwork的全局唯一接口调用凭据。开发者需要进行�
 
 oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方服务商调用Keepwork开放接口，需要使用此凭证。
 
+**接口调用请求说明：**  
 
     http请求方式：GET
     http://keepwork.com/api/wiki/models/oauth_app/getTokenByCode?client_id=xxx&code=xxx&client_secret=xxx
 
+**参数说明：**
 
     |参数           |是否必须|说明
     |code          |是     |在网站或客户端获取的OAuthToken
@@ -85,11 +87,7 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
     |client_secret |是     |第三方服务商唯一凭证密钥，即client_secret
 
 **返回说明：**
-
-    { "token":"eyJhbGciOiJNRDUiLCJ0eXAiOiJKV1QifQ.eyJ1c2VybmFtZSI6InRlc3R2MiIsImF1dGh3YXkiOiJvYXV0aCIsImV4cCI6MTQ5OTY2ODkwM30.TkdNell6VmpaREppWm1Wak5XSXlNR0V6WVRVME5EbGxNbUV5WkdNME5qST0"
-    }
-
-
+{"token":"eyJhbGciOiJNRDUiLCJ0eXAiOiJKV1QifQ.eyJ1c2VybmFtZSI6InRlc3R2MiIsImF1dGh3YXkiOiJvYXV0aCIsImV4cCI6MTQ5OTY2ODkwM30.TkdNell6VmpaREppWm1Wak5XSXlNR0V6WVRVME5EbGxNbUV5WkdNME5qST0"}
 
 ## 网站接入
 
