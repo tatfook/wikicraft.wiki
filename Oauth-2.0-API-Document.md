@@ -219,7 +219,7 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
     |username      |是     |Keepwork用户名
     |client_id     |是     |第三方服务商唯一凭证
 
-**返回说明: **   
+**返回说明：**   
 
     {
         "error": {
