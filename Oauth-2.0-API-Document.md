@@ -112,11 +112,19 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
 
 ### Keepwork接入流程
 
+
+
 1. [获取Keepwork Token](#获取Keepwork Token)
+
 2. [使用Keepwork Token换取OAuthCode](#使用Keepwork Token换取OAuthCode)
+
 3. 将OAuthCode 发送给第三方服务器，具体见[获取OAuthToken](#获取OAuthToken)
 
+
+
+
 ### 获取Keepwork Token
+
 使用Keepwork普通登录接口获取Keepwork Token
 
 **接口调用请求说明：**
