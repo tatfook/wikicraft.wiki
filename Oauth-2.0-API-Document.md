@@ -114,7 +114,7 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
 
 1. [获取Keepwork Token](#%E8%8E%B7%E5%8F%96keepwork-token)
 2. [使用Keepwork Token换取OAuthCode](#%E4%BD%BF%E7%94%A8keepwork-token%E6%8D%A2%E5%8F%96oauthcode)
-3. 将OAuthCode 发送给第三方服务器，具体见[获取OAuthToken](#获取OAuthToken)
+3. 将OAuthCode 发送给第三方服务器，具体见[获取OAuthToken](#%E8%8E%B7%E5%8F%96oauthtoken)
 
 ### 获取Keepwork Token
 
