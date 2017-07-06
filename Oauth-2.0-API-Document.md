@@ -87,6 +87,7 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
     |client_secret |是     |第三方服务商唯一凭证密钥，即client_secret
 
 **返回说明：**
+
     {"token":"YOURTOKEN"}
 
 ## 网站接入
