@@ -42,7 +42,7 @@
 
 ## 接口域名说明
 keepwork 开放平台接口域名  
-keepwork接口使用http协议，其域名为 _api.keepwork.com_
+keepwork接口使用http协议，其域名为 _keepwork.com_
 
 
 
@@ -50,19 +50,19 @@ keepwork接口使用http协议，其域名为 _api.keepwork.com_
 ### 获取AccessToken
 accessToken是Keepwork的全局唯一接口调用凭据。开发者需要进行妥善保存。accessToken的存储至少要保留512个字符空间。accessToken的有效期目前为2个小时，需定时刷新，重复获取将导致上次获取的accessToken失效。
 
-接口调用请求说明
+**接口调用请求说明**
 
     http请求方式: GET
-    http://api.keepwork.com/wiki/token?grant_type=client_credential&client_id=CLIENT_ID&client_secret=CLENT_SECRET
+    http://keepwork.com/wiki/token?grant_type=client_credential&client_id=CLIENT_ID&client_secret=CLENT_SECRET
 
-参数说明
+**参数说明**
 
     |参数           |是否必须|说明
     |grant_type    |是     |获取accessToken填写clientCredential
     |client_id     |是     |第三方服务商唯一凭证
     |client_secret |是     |第三方服务商唯一凭证密钥，即client_secret
 
-返回说明  
+**返回说明 ** 
 正常情况下，Keepwork会返回下述JSON数据包给第三方服务商：
 
     {"accessToken":"ACCESS_TOKEN","expiresIn":7200}
@@ -72,12 +72,12 @@ accessToken是Keepwork的全局唯一接口调用凭据。开发者需要进行�
 
 oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方服务商调用Keepwork开放接口，需要使用此凭证。
 
-接口调用请求说明：
+**接口调用请求说明：**
 
     http请求方式：GET
     http://keepwork.com/api/wiki/models/oauth_app/getTokenByCode?client_id=xxx&code=xxx&client_secret=xxx
 
-参数说明：
+**参数说明：**
 
     |参数           |是否必须|说明
     |code          |是     |在网站或客户端获取的OAuthToken
@@ -94,12 +94,12 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
 ### 获取OAuthCode
 开发者可以在第三方网站在前端页面发起访问此接口，获取OAuthCode凭证后换取OAuthToken
 
-接口调用请求说明：
+**接口调用请求说明：**
 
     http请求方式：GET
-    http://api.keepwork.com/wiki/oauth?response_type=code&client_id=YOURS&redirect_uri=YOURS
+    http://keepwork.com/wiki/oauth?response_type=code&client_id=YOURS&redirect_uri=YOURS
 
-参数说明：
+**参数说明：**
 
     |参数           |是否必须|说明
     |response_type |是     |填code
@@ -109,3 +109,103 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
 
 
 ## Paracraft客户端接入
+
+### Keepwork接入流程
+1. [获取Keepwork Token](#获取Keepwork Token)
+2. [使用Keepwork Token换取OAuthCode](#使用Keepwork Token换取OAuthCode)
+3. 将OAuthCode 发送给第三方服务器，具体见[获取OAuthToken](#获取OAuthToken)
+
+### 获取Keepwork Token
+使用Keepwork普通登录接口获取Keepwork Token
+
+**接口调用请求说明：**
+
+    http请求方式：POST
+    http://keepwork.com/api/wiki/models/user/login
+
+**参数说明：**
+
+    |参数           |是否必须|说明
+    |username      |是     |Keepwork用户名
+    |password      |是     |Keepwork用户密码
+
+**返回说明 **   
+正常情况下，Keepwork会返回下述JSON数据包给客户端：
+
+    {
+        "error": {
+            "message": "success",
+            "id": 0
+        },
+        "data": {
+            "token": "eyJhbGciOiJNRDUiLCJ0eXAiOiJKV1QifQ.eyJ1c2VybmFtZSI6InRlc3R2MiIsInVzZXJJZCI6OTgsImV4cCI6MTQ5OTY2MTg4Mn0.T1RnMFlURTNZekptWVdZMk1tTXhaREJoWlRVek5tRTVaREZqTUdNNVl6az0",
+            "userinfo": {
+                "defaultSiteDataSource": {
+                    "rawBaseUrl": "http://git.keepwork.com",
+                    "updateFlag": 0,
+                    "apiBaseUrl": "http://git.keepwork.com/api/v4",
+                    "dataSourceId": 246,
+                    "sitename": "__keepwork__",
+                    "dataSourceToken": "iTEu22Do2hnYKgvVq6Qj",
+                    "dataSourceUsername": "gitlab_rls_testv2",
+                    "dataSourceUserId": 259,
+                    "_id": 159,
+                    "dataSourceName": "内置gitlab",
+                    "projectId": 684,
+                    "username": "testv2",
+                    "type": "gitlab",
+                    "rootPath": "",
+                    "lastCommitId": "6c7a9ca4fb4fe5ed74315f733a9652c836b93f32",
+                    "projectName": "keepworkdatasource"
+                },
+                "fansCount": 0,
+                "dataSourceId": 159,
+                "displayName": "testv2",
+                "joindate": "2017-06-06",
+                "password": "25d55ad283aa400af464c76d713c07ad",
+                "dataSource": [
+                    {
+                        "rawBaseUrl": "http://git.keepwork.com",
+                        "updateFlag": 0,
+                        "apiBaseUrl": "http://git.keepwork.com/api/v4",
+                        "dataSourceId": 246,
+                        "sitename": "__keepwork__",
+                        "dataSourceToken": "iTEu22Do2hnYKgvVq6Qj",
+                        "dataSourceUsername": "gitlab_rls_testv2",
+                        "dataSourceUserId": 259,
+                        "_id": 159,
+                        "dataSourceName": "内置gitlab",
+                        "projectId": 684,
+                        "username": "testv2",
+                        "type": "gitlab",
+                        "rootPath": "",
+                        "lastCommitId": "6c7a9ca4fb4fe5ed74315f733a9652c836b93f32",
+                        "projectName": "keepworkdatasource"
+                    }
+                ],
+                "administrator": 0,
+                "roleId": 0,
+                "websiteCount": 0,
+                "username": "testv2",
+                "favoriteCount": 0,
+                "_id": 98
+            }
+        }
+    }
+
+
+
+### 使用Keepwork Token换取OAuthCode
+使用Keepwork普通登录接口换取OAuthCode
+
+**接口调用请求说明：**
+
+    http请求方式：POST
+    http://keepwork.com/api/wiki/models/oauth/agreeOauth
+
+**参数说明：**
+
+    |参数           |是否必须|说明
+    |username      |是     |Keepwork用户名
+    |clientId      |是     |第三方服务商唯一凭证
+    
