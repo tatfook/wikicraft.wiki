@@ -67,6 +67,11 @@ param: {
 result: {
     "token":"oauth token"
 }
+
+# 获取认证用户信息
+url: http://keepwork.com/api/wiki/models/user/getProfile
+param:{}
+result:{}
 ```
 
 ## 示例
