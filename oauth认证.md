@@ -91,7 +91,7 @@ TestLogin.login(username,password);
 NPL.load("(gl)script/ide/System/os/GetUrl.lua");
 local TestLogin = commonlib.gettable("MyCompany.Aries.test.TestLogin");
 TestLogin.client_id = "1000001";
-TestLogin.client_secret = "daofengkeji";
+TestLogin.client_secret = "******";
 function TestLogin.login(username,password)
     local url = "http://keepwork.com/api/wiki/models/user/login";
     System.os.GetUrl({
