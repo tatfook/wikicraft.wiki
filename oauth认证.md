@@ -72,6 +72,7 @@ result: {
 url: http://keepwork.com/api/wiki/models/user/getProfile
 param:{}
 result:{}
+# 需设置请求头Authorization:Bearer oauthtoken
 ```
 
 ## 示例
