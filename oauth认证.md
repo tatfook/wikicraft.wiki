@@ -85,14 +85,16 @@ Use Lib:
 -------------------------------------------------------
 NPL.load("(gl)script/apps/Aries/Login/test/TestLogin.lua");
 local TestLogin = commonlib.gettable("MyCompany.Aries.test.TestLogin");
-TestLogin.login(username,password);
+TestLogin.login(username,password,client_id,client_secret);
 -------------------------------------------------------
 ]]
 NPL.load("(gl)script/ide/System/os/GetUrl.lua");
 local TestLogin = commonlib.gettable("MyCompany.Aries.test.TestLogin");
-TestLogin.client_id = "1000001";
-TestLogin.client_secret = "******";
-function TestLogin.login(username,password)
+
+function TestLogin.login(username,password,client_id,client_secret)
+    TestLogin.client_id = client_id;
+    TestLogin.client_secret = client_secret;
+
     local url = "http://keepwork.com/api/wiki/models/user/login";
     System.os.GetUrl({
         url = url,
