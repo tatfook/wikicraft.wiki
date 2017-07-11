@@ -51,7 +51,7 @@ result: {
 url: http://keepwork.com/api/wiki/models/oauth/agreeOauth
 param: {
     "username":"keepwork username",
-    "clientId":"oauth client id",
+    "client_id":"oauth client id",
 }
 result: {
     "code":"oauth code",
