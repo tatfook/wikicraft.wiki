@@ -48,7 +48,7 @@ result: {
 }
 
 # 获取认证码接口
-url: http://keepwork.com/api/wiki/models/oauth/agreeOauth
+url: http://keepwork.com/api/wiki/models/oauth_app/agreeOauth
 param: {
     "username":"keepwork username",
     "client_id":"oauth client id",
@@ -58,7 +58,7 @@ result: {
 }
 
 # 获取oauth token接口
-url: http://keepwork.com/api/wiki/models/oauth/getTokenByCode
+url: http://keepwork.com/api/wiki/models/oauth_app/getTokenByCode
 param: {
     "code":"oauth code",
     "client_id": "oauth client id",
