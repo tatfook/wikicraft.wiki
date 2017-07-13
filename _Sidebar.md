@@ -30,6 +30,6 @@
   - [站点接入](站点接入)
 - [测试](测试)
 - [运维](运维)
-  [gitlab服务搭建配置](gitlab服务搭建配置)
+  - [gitlab服务搭建配置](gitlab服务搭建配置)
 - [TODO](TODO)
   - [WXA](WXA_TODO)
