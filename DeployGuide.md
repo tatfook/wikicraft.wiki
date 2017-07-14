@@ -127,6 +127,9 @@ git pull origin master   # 拉取maste分支   冲突可直接重置 git reset -
 - ps4.keepwork.com  --> 同上
 - ps5.keepwork.com  --> 同上
 
+### DNS
+- ssh.keepwork.com  指向 git.keepwork.com （121.14.117.253）所在IP。 用于gitlab的SSH登录，避免受到CDN DNS的影响
+
 ```
 dev.qiankunew.com.	IN CNAME	dev.qiankunew.com.wswebpic.com.
 git.qiankunew.com.	IN CNAME	git.qiankunew.com.wswebpic.com.
