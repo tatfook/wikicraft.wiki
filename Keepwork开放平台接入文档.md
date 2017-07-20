@@ -1,5 +1,5 @@
 + [开始接入](#开始接入)
-  - [Keepwork 开放平台接口介绍](#keepwork-oauth20-%E6%8E%A5%E5%8F%A3%E4%BB%8B%E7%BB%8D)
+  - [Keepwork 开放平台接口介绍](#keepwork-%E5%BC%80%E6%94%BE%E5%B9%B3%E5%8F%B0%E6%8E%A5%E5%8F%A3%E4%BB%8B%E7%BB%8D)
   - [接入流程](#接入流程)
 + [开发指南](#开发指南)
   - [接口域名说明](#接口域名说明)
@@ -53,25 +53,30 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
 **接口调用请求说明：**  
 
     http请求方式：GET
-    http://keepwork.com/api/wiki/models/oauth_app/getTokenByCode?client_id=xxx&code=xxx&client_secret=xxx
+    http://keepwork.com/api/wiki/models/oauth_app/getTokenByCode?client_id=xxx&code=xxx&client_secret=xxx&username=xxx
 
 **参数说明：**
 
     |参数           |是否必须|说明
-    |code          |是     |在网站或客户端获取的OAuthToken
+    |code          |是     |在网站或客户端获取的OAuthToken，需与username一致，否则返回空数据
+    |username      |否     |keepwork用户名，需与code一致，否则返回空数据
     |client_id     |是     |第三方服务商唯一凭证
     |client_secret |是     |第三方服务商唯一凭证密钥，即client_secret
 
 **返回说明：**
+正确返回：
 
-    {"token":"YOURTOKEN"}
+    {"token":"OAuthToken"}
+
+错误返回：
+
 
 ## 网站接入
 
 ### Keepwork登录流程，如下：
 ![](https://user-images.githubusercontent.com/3422640/27847646-76180812-6171-11e7-842c-982609da6d20.png)
 
-1. [从Web页面获取OAuthCode]
+1. [从Web页面获取OAuthCode](#%E4%BB%8Eweb%E9%A1%B5%E9%9D%A2%E8%8E%B7%E5%8F%96oauthcode)
 2. 将OAuthCode发送给第三方服务器，用户获得第三方服务器Token
 
 ### 从Web页面获取OAuthCode
@@ -178,6 +183,25 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
                 "favoriteCount": 0,
                 "_id": 98
             }
+        }
+    }
+
+错误返回：
+
+1.密码错误
+    {
+        "error": {
+            "message": "密码错误",
+            "id": -1
+        }
+    }
+
+2.用户名错误：
+
+    {
+        "error": {
+            "message": "用户不存在",
+            "id": -1
         }
     }
 
