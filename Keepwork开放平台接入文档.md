@@ -70,6 +70,12 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
 
 错误返回：
 
+    {
+        "error": {
+            "message": "request params error",
+            "id": 2
+        }
+    }
 
 ## 网站接入
 
@@ -206,6 +212,11 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
         }
     }
 
+3.请求超出限制：
+
+    {
+        "message": "prohibit access"
+    }
 
 
 ### 使用Keepwork Token换取OAuthCode
@@ -229,6 +240,7 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
     |client_id     |是     |第三方服务商唯一凭证
 
 **返回说明：**   
+正确返回：
 
     {
         "error": {
@@ -237,5 +249,14 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
         },
         "data": {
             "code": "7289672"
+        }
+    }
+
+错误返回：
+
+    {
+        "error": {
+            "message": "request params error",
+            "id": 2
         }
     }
