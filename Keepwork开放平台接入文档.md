@@ -230,7 +230,7 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
 
 ### 使用Keepwork Token换取OAuthCode
 
-使用Keepwork普通登录接口换取OAuthCode
+使用Keepwork普通接口换取OAuthCode
 
 **接口调用请求说明：**
 
