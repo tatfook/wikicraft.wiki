@@ -56,7 +56,8 @@ param: {
 result: {
     "code":"oauth code",
 }
-
+~~~~~~~~~~~~~~~~~~~~~~~以上是客户端上使用~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~以下是第三方服务器上使用~~~~~~~~~~~~~~~~~
 # 获取oauth token接口
 url: http://keepwork.com/api/wiki/models/oauth_app/getTokenByCode
 param: {
