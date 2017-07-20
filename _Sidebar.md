@@ -26,7 +26,7 @@
 - [接口](接口)
   - [Paracraft使用接口](接口_Paracraft用到的接口)
   - [oauth认证](oauth认证)
-  - [OAuth2.0接口文档](Oauth-2.0-API-Document)
+  - [Keepwork开放平台接入文档](Keepwork开放平台接入文档)
   - [站点接入](站点接入)
 - [测试](测试)
 - [运维](运维)
