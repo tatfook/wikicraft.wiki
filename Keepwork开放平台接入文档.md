@@ -70,11 +70,20 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
 
 错误返回：
 
+1.参数错误
+
     {
         "error": {
             "message": "request params error",
             "id": 2
         }
+    }
+
+2.username和code不一致
+
+    {
+        "error": 10003,
+        "message": "username error"
     }
 
 ## 网站接入
