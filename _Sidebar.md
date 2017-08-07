@@ -2,6 +2,7 @@
   - [模块说明](MarkdownSpec)
   - [wiki命令模块编写](EditWikiModule)
   - [[KeepWorkIntro]]
+  - [运营文字内容](OperationalText)
   - [[DataSource]]
   - [运营手册](DeployGuide)
   - [[DataSearch]]
