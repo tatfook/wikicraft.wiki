@@ -15,3 +15,6 @@
 
 ### 官方教程
 https://about.gitlab.com/installation/#ubuntu
+
+## Gitlab cluster
+[details](https://github.com/NPLPackages/NplClusterManager/wiki/Gitlab-Cluster)
