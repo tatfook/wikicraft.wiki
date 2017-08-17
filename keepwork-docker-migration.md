@@ -26,6 +26,7 @@
 
 - [搭建流程](keepwork-docker-how-to-build)
 - [如何使用](keepwork-docker-how-to-use)
+- [技术细节](keepwork-docker-how-it-works)
 
 [master]: http://121.14.117.251:8080
 [rls]: http://keepwork.com
