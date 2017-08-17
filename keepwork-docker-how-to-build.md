@@ -37,7 +37,7 @@ docker分布图
 
 初次运行，涉及到docker image的下载，可能有些慢
 
-执行结束，访问 [[121.14.117.251:8080]], 判断服务是否成功
+执行结束，访问 [jenkins master][master], 判断服务是否成功
 
 jenkins master的配置目录/var/jenkins_home非常重要，之中存储了所有jenkins的配置，做好备份，以后迁移到另外的机器非常方便
 
@@ -75,7 +75,7 @@ jenkins master的配置目录/var/jenkins_home非常重要，之中存储了所�
 因为nginx和两个server有link的关系，需要两个server服务先开启，nginx才可以开启
 
 又因为目前两个server服务是由jenkins来启用的，如果没有代码提交的自动触发，先自先登陆
-[[121.14.117.251:8080]]，手动触发keepwork-dev-builder,
+[jenkins master][master]，手动触发keepwork-dev-builder,
 keepwork-test-builder两个构建，启用两个server服务
 
 ### 4 nginx 反向代理
@@ -92,7 +92,7 @@ keepwork-test-builder两个构建，启用两个server服务
     121.14.117.251 stage.keepwork.com
     121.14.117.251 test.keepwork.com
 
-用浏览器访问[[stage.keepwork.com]]和[[test.keepwork.com]],网站是否正常运行
+用浏览器访问[stage.keepwork.com][stage]和[test.keepwork.com][test],网站是否正常运行
 
 ### 5 jenkins slave
 
@@ -114,85 +114,8 @@ keepwork-test-builder两个构建，启用两个server服务
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 [KeepMonitor]: https://github.com/tatfook/KeepMonitor
 [master]: http://121.14.117.251:8080
+[rls]: http://keepwork.com
+[stage]: http://stage.keepwork.com
+[test]: http://test.keepwork.com

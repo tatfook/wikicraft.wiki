@@ -13,10 +13,10 @@
 
 ## 服务地址
 
-- dev server: [[stage.keepwork.com]]
-- test server: [[test.keepwork.com]]
-- rls server: [[keepwork.com]]
-- jenkins ci: [[121.14.117.251:8080]]
+- dev server: [stage.keepwork.com][stage]
+- test server: [test.keepwork.com][test]
+- rls server: [keepwork.com][rls]
+- jenkins ci: [121.14.117.251:8080][master]
 
 ## CI流程图
 
@@ -26,3 +26,8 @@
 
 - [搭建流程](keepwork-docker-how-to-build)
 - [如何使用](keepwork-docker-how-to-use)
+
+[master]: http://121.14.117.251:8080
+[rls]: http://keepwork.com
+[stage]: http://stage.keepwork.com
+[test]: http://test.keepwork.com
