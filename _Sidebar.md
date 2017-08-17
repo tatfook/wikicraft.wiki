@@ -33,5 +33,8 @@
 - [测试](测试)
 - [运维](运维)
   - [gitlab服务搭建配置](gitlab服务搭建配置)
+  - [keepwork docker化](keepwork-docker-migration)
+    - [搭建](keepwork-docker-how-to-build)
+    - [使用](keepwork-docker-how-to-use)
 - [TODO](TODO)
   - [WXA](WXA_TODO)
