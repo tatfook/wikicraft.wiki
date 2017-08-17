@@ -11,7 +11,18 @@
 - dev,test服务迁移出线上服务器，只保留rls在线上
 - 所有代码的更新通过jenkins ci来管理
 
+## 服务地址
+
+- dev server: [[stage.keepwork.com]]
+- test server: [[test.keepwork.com]]
+- rls server: [[keepwork.com]]
+- jenkins ci: [[121.14.117.251:8080]]
 
 ## CI流程图
 
 ![ci flow](./images/keepwork-docker-ci-flow.png)
+
+## 阅读更多
+
+- [搭建流程](keepwork-docker-how-to-build)
+- [如何使用](keepwork-docker-how-to-use)
