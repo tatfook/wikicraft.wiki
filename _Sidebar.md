@@ -36,5 +36,6 @@
   - [keepwork docker化](keepwork-docker-migration)
     - [搭建](keepwork-docker-how-to-build)
     - [使用](keepwork-docker-how-to-use)
+    - [技术细节](keepwork-docker-how-it-works)
 - [TODO](TODO)
   - [WXA](WXA_TODO)
