@@ -28,8 +28,6 @@ dev分支，远程操作252服务器更新代码，必要时还要重启某服�
 
 ## 使用[Jenkins CI][master]
 
-CI的帐号可以自己申请，但是新的帐号是没有任何权限的。可以联系我
-
 用帐号登陆[Jenkins CI][master]
 
 ![ci home](./images/ci-home.png)
