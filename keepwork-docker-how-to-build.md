@@ -115,7 +115,7 @@ keepwork-test-builder两个构建，启用两个server服务
 
 
 [KeepMonitor]: https://github.com/tatfook/KeepMonitor
-[master]: http://121.14.117.251:8080
+[master]: http://ci.keepwork.com
 [rls]: http://keepwork.com
 [stage]: http://stage.keepwork.com
 [test]: http://test.keepwork.com

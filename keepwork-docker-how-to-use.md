@@ -26,11 +26,11 @@ dev分支，远程操作252服务器更新代码，必要时还要重启某服�
 
 从某种角度来看，线上与测试环境是一样的，除了数据不同。如果可能，尽量避免线上调试测试。
 
-## 使用[CI][master]
+## 使用[Jenkins CI][master]
 
 CI的帐号可以自己申请，但是新的帐号是没有任何权限的。可以联系我
 
-用帐号登陆[CI][master]
+用帐号登陆[Jenkins CI][master]
 
 ![ci home](./images/ci-home.png)
 
@@ -39,7 +39,7 @@ CI的帐号可以自己申请，但是新的帐号是没有任何权限的。可
 - keepwork-online-builder，这个job运行在slave节点上，通过slave来更新线上rls服务。**只有在test server镜像通过严密测试的前提下，再来触发这个job**。非自动触发，但手动触发也要谨慎
 
 
-[master]: http://121.14.117.251:8080
+[master]: http://ci.keepwork.com
 [rls]: http://keepwork.com
 [stage]: http://stage.keepwork.com
 [test]: http://test.keepwork.com
