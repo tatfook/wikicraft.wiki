@@ -75,12 +75,55 @@ ssh为我们提供了ssh-agent, ssh-add工具来避免乏味的工作
 
 ## 禁止密码登陆
 
-密码认证相对于公钥认证是不够安全的。我们可以在服务器端禁止使用密码认证的连接
+密码认证相对于公钥认证是不够安全的。我们可以在服务器端禁止所有密码认证的连接
 
+修改配置文件
 
+    vi /etc/ssh/sshd_config
 
-## 禁止root登陆
+修改内容
 
+    PasswordAuthentication no
+
+## 使用SSH-2版本协议
+
+SSH历史上有SSH-1, SSH-2两个版本，SSH-1版本是不够安全的。强制使用SSH-2协议
+
+修改配置文件
+
+    vi /etc/ssh/sshd_config
+
+修改内容
+
+    Protocol 2
+
+## 使用常规用户登陆（非root）
+
+### step 1 禁止root
+
+修改配置文件
+
+    vi /etc/ssh/sshd_config
+
+修改内容
+
+    PermitRootLogin no
+    DenyUsers root
+
+### step 2 新建用户
+
+新建用户并设置密码
+
+    useradd -s /bin/bash <user>
+    passwd <user>
+
+### step 3 sudo权限
+
+建议不给sudo权限，一般普通用户的密码都相对简单随便，加上sudo就不合适了
+
+连接登陆ssh后用su切换root来进行操作，保密root密码
+
+### step 4 测试普通用户进行ssh连接
 
 
 [ssh-key-auth]: https://superuser.com/questions/303358/why-is-ssh-key-authentication-better-than-password-authentication
