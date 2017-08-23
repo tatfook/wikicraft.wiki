@@ -12,11 +12,11 @@
 
 ### 使用[clamav][clamav]
 
-clamav，开源免费，有开源社区经验积累的病毒扫描工具
+clamav，开源社区经验积累的病毒扫描工具
 
 安装
 
-    apt-get install clamav
+    sudo apt-get install clamav
 
 安装之后会运行`clamav-freshclam`的服务，用于在后台更新病毒库。查看其状态
 
@@ -24,6 +24,7 @@ clamav，开源免费，有开源社区经验积累的病毒扫描工具
 
 很大程度更新会失败，修改配置文件`/etc/clamav/freshclam.conf`
 
+    # DatabaseMirror db.local.clamav.net
     # 将local改为cn
     DatabaseMirror db.cn.clamav.net
 
@@ -35,38 +36,57 @@ clamav，开源免费，有开源社区经验积累的病毒扫描工具
 
     sudo clamscan -r --bell -i /
 
+可以考虑将其加入cron，周期性进行扫描查杀
 
 ## anti rootkit
 
 rootkit是入侵者常使用的工具包，存在rootkit就是一个危险的信号
 
-### 使用
+### 使用 [rkhunter][rkhunter]
 
+1 安装
 
+    sudo apt-get install rkhunter unhide
 
+2 定制配置文件
 
+    sudo vi /etc/rkhunter.conf
 
+配置一些关键的地方
 
+    # 出现错误警告时，保存log
+    COPY_LOG_ON_ERROR=1
+    # 不允许ssh以root登陆
+    ALLOW_SSH_ROOT_USER=no
+    # 不允许使用ssh-1协议
+    ALLOW_SSH_PROT_V1=0
+    # 不禁用某些test
+    #DISABLE_TESTS=.....
+    # 检测文件属性的包管理器工具
+    PKGMGR=DPKG
+    # 使用unhide
+    DISABLE_UNHIDE=0
 
+检测配置是否有格式错误
 
+    sudo rkhunter -C
 
+3 扫描
 
+首先建立文件索引
 
+    sudo rkhunter --propupd
 
+扫描系统
 
+    sudo rkhunter -c --sk --rwo --pkgmgr DPKG
 
+最新扫描的结果会保存在日志文件`/var/log/rkhunter.log`，大部分情况下，会检测到部分[warning]。
+stdout和日志文件中有对warning的详细解释。可能就是问题所在
 
-
-
-
-
-
-
-
-
-
-
+    vi /var/log/rkhunter.log
 
 
 [gates]: http://wrfly.kfd.me/Linux%E4%B8%8BGates%E7%97%85%E6%AF%92/
 [clamav]: https://www.clamav.net/
+[rkhunter]: http://rkhunter.sourceforge.net/
