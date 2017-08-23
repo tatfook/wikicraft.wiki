@@ -86,6 +86,9 @@ stdout和日志文件中有对warning的详细解释。可能就是问题所在
 
     vi /var/log/rkhunter.log
 
+## 文件完整性
+TODO
+- 检验完整性（apt）
 
 [gates]: http://wrfly.kfd.me/Linux%E4%B8%8BGates%E7%97%85%E6%AF%92/
 [clamav]: https://www.clamav.net/
