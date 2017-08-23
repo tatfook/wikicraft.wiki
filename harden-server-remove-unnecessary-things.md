@@ -53,21 +53,26 @@
     # or
     service --status-all
 
-对服务启动/禁用进行配置（进入交互式界面，对相应的服务启动/禁止进行配置）
+对服务自动启动/禁用进行配置（进入交互式界面，对相应的服务启动/禁止进行配置）
 
     sudo sysv-rc-conf
 
 2 systemd
 
-列举出当前所有启动服务的情况
+列举出当前服务启动情况
 
-    systemctl -r --type service --all
+    systemctl -r --type service --state active
 
-对服务启动/禁用进行配置
+所有开机自启动的服务项
+
+    systemctl list-unit-files --state=enabled
+
+对服务自动启动/禁用进行配置
+
+    systemctl enable/disable <name>
 
 
 > 这一步骤禁止了服务的启动，已经达成我们的目的。但是从不启动的服务就是无用的磁盘文件。可以考虑将服务彻底卸载
-
 
 ### 卸载服务
 
