@@ -41,12 +41,12 @@
 目前ubuntu使用upstart和systemd两种管理工具来管理服务的启动，对服务的查看修改要结合
 一起使用才完善
 
-[sysv&systemd](https://askubuntu.com/questions/867843/sysv-upstart-and-systemd-init-script-coexistence)
-
-[sysv&upstart](https://docs.deepin.io/?p=73)
+参考：
+- [how sysv and systemd coexist](https://askubuntu.com/questions/867843/sysv-upstart-and-systemd-init-script-coexistence)
+- [difference between sysv and upstart](https://docs.deepin.io/?p=73)
 
 当前大部分系统都使用systemd来管理启动项，兼容sysv&upstart，本质上是通过调用sysv&upstart脚本来实现的。
-推荐使用systemd来操作
+**推荐使用systemd来操作**
 
 1 sysv
 
