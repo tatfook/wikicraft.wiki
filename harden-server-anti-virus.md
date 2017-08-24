@@ -87,8 +87,36 @@ stdout和日志文件中有对warning的详细解释。可能就是问题所在
     vi /var/log/rkhunter.log
 
 ## 文件完整性
-TODO
-- 检验完整性（apt）
+
+参考 [system sanity check](https://askubuntu.com/questions/57704/is-there-a-ubuntu-sanity-check)
+
+deb安装包包含了所有要安装文件的md5信息，通过它的检测，来判断当前系统安装的文件是否被恶意修改
+
+工具
+
+    apt-get install debsums
+
+首先清理缓存
+
+    apt-get clean
+
+初始化md5信息
+
+    debsums_init
+
+检测
+
+    debsums -cs
+
+如果检测到恶意被篡改文件，强制安装进行恢复
+
+    apt-get -f install <pkg>
+
+（可选）加入cron进行周期性检查
+
+    vi /etc/default/debsums
+    # 修改为
+    CRON_CHECK=weekly
 
 [gates]: http://wrfly.kfd.me/Linux%E4%B8%8BGates%E7%97%85%E6%AF%92/
 [clamav]: https://www.clamav.net/

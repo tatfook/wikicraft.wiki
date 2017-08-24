@@ -26,7 +26,7 @@
 
 ### 停止当前服务
 
-1 upstart
+1 sysv
 
     service <name> stop
 
@@ -41,7 +41,14 @@
 目前ubuntu使用upstart和systemd两种管理工具来管理服务的启动，对服务的查看修改要结合
 一起使用才完善
 
-1 upstart
+[sysv&systemd](https://askubuntu.com/questions/867843/sysv-upstart-and-systemd-init-script-coexistence)
+
+[sysv&upstart](https://docs.deepin.io/?p=73)
+
+当前大部分系统都使用systemd来管理启动项，兼容sysv&upstart，本质上是通过调用sysv&upstart脚本来实现的。
+推荐使用systemd来操作
+
+1 sysv
 
 工具
 
@@ -65,7 +72,7 @@
 
 所有开机自启动的服务项
 
-    systemctl list-unit-files --state=enabled
+    systemctl list-unit-files --state enabled
 
 对服务自动启动/禁用进行配置
 
@@ -105,11 +112,58 @@
 通常一些程序会使用邮件服务来进行log的通知，这里往往postfix会被作为依赖一起被安装并作为自启动服务。而这种邮件服务是可
 有可无的，所以最好还是直接停止服务并禁止自启动
 
-**4 rpc**
+    systemctl stop postfix.service
 
-我们并没有使用NFS，直接禁止rpc.bind,rpc.statd
+**4 NFS**
+
+我们并没有使用NFS，直接禁止
+
+    systemctl stop nfs-common.service
+    systemctl stop rpcbind.service
+    systemctl disable nfs-common.service
+    systemctl disable nfs-common.service
+    apt-get remove nfs-common rpcbind
 
 **5 rsync**
 
 rsync在服务器间同步传递文件，它以两种模式运行，使用不同的参数，它就可以作为server或client来使用。如果自己的服务器主动向
 外部连接进行文件同步，我们的服务器端就是作为client来运行的。相应的，rsync服务可以禁止
+
+    systemctl disable rsync.service
+
+**6 avahi**
+
+[about avahi service](http://www.178-go.com/archives/avahi-daemon-service-on-linux.html)
+
+> Avahi允许程序在不需要进行手动网络配置的情况 下，在一个本地网络中发布和获知各种服务和主机。
+> 例如，当某用户把他的计算机接入到某个局域网时，如果他的机器运行有Avahi服务，则Avahi程式自 动广播，从而发现网络中可用的打印机、共享文件和可相互聊天的其他用户。
+> 这有点象他正在接收局域网中的各种网络广告一样。
+
+可以禁止
+
+    systemctl stop avahi-daemon.service
+    systemctl disable avahi-daemon.service
+
+**7 miniSSDPD**
+
+[can i stop miniSSDPD](https://unix.stackexchange.com/questions/155154/i-stopped-minissdpd-will-something-bad-happen)
+
+    systemctl stop minissdpd.service
+
+
+## 清理软件包
+
+### **小心谨慎**
+
+- 使用`-s`参数，模拟删除
+- 清楚各个包的依赖关系，再删除
+
+### 已安装的软件包
+
+    apt list --installed
+
+### 常见可清理的软件包
+
+- mysql-client mysql-server
+- rpcbind nfs-common
+- TODO: list more
