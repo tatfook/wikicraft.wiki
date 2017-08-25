@@ -151,19 +151,87 @@ rsync在服务器间同步传递文件，它以两种模式运行，使用不同
     systemctl stop minissdpd.service
 
 
-## 清理软件包
+## 管理软件包
+
+apt, apt-get, aptitude三个工具是常用的
+
+    apt-get install aptitude
 
 ### **小心谨慎**
 
 - 使用`-s`参数，模拟删除
-- 清楚各个包的依赖关系，再删除
+- 清楚`apt remove`所要删除的包，确定没有关联到关键包，再删除
 
-### 已安装的软件包
+### 时常升级
 
-    apt list --installed
+时常更新软件包，及时打上官方patch，保持在最新版本
 
-### 常见可清理的软件包
+首先更新索引
+
+    apt update
+
+可升级的安装包
+
+    apt list --upgradable
+
+安全升级（在不删除其它包的情况下升级）
+
+    aptitude safe-upgrade
+
+系统升级（有时可能会删除某些包，看清楚再下决定）
+
+    apt full-upgrade
+    // or
+    apt-get dist-upgrade
+
+### 清理无用包
+
+每个包都多少与其它包存在依赖关系。所有依赖关系可视化出来就是一棵庞大的树。
+
+每个软件包都有 depends 和 reverse depends
+
+一个包可能
+
+- 没有任何依赖。不依赖其它包，其它包也不依赖它。非常好管理，随时安装，随时卸载
+- 底层包。不依赖其它包，其它包依赖于它。这种包理论上是需要保留的，除非所有依赖于它的包都已经被卸载
+- 上层包。只依赖其它包，没有包依赖于它。这样的包如果不需要可以直接卸载，经常的，再运行`apt-get
+autoremove`可以将这个包引入的其它无用依赖也清除
+- 中层包。存在依赖与反向依赖。绝大部分包都是这样的。由于反向依赖的限制，一般不轻易删除
+
+查看一个包的依赖
+
+    apt-cache depends vim
+
+查看反向依赖
+
+    apt-cache rdepends vim
+
+当使用`apt-get remove`的时候，默认会将选中的包与其反向依赖全部删除。
+这时要非常小心，因为有一些关键包会依赖于你要删除的包
+
+
+**常见可清理的软件包**
 
 - mysql-client mysql-server
 - rpcbind nfs-common
-- TODO: list more
+- **others**
+
+
+## 系统运行级别（待试验）
+
+目前251,252都运行在runlevel 5，运行着图形界面的服务。对于服务器来说是不必要的。
+
+当前运行的runlevel，runlevel 5会返回`graphical.target`
+
+    systemctl get-default
+
+当前可选择的runlevel
+
+    systemctl list-units --type target
+
+服务器，可以设置其运行在runlevel 3
+
+    systemctl set-default multi-user.target
+
+这样就免除了X server服务
+

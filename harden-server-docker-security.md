@@ -3,6 +3,10 @@
 docker用户与用户组的权限级别很高，毕竟需要调动系统资源。
 在宿主机层面，就需要对docker的运行有良好的控制
 
+参考：
+- [official docker security doc][security]
+- [container security intro][paper]
+
 ## bench for security
 
 docker官方提供了一个镜像，用于对当前的主机环境进行自动化检测。
@@ -21,8 +25,7 @@ docker官方提供了一个镜像，用于对当前的主机环境进行自动�
 
 在检测的输出中，针对性的对问题进行解决
 
-## TODO
-
+## TODO: more detail
 
 
 
