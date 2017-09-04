@@ -42,5 +42,6 @@
     - [anti virus](harden-server-anti-virus)
     - [服务最小化](harden-server-remove-unnecessary-things)
     - [docker安全](harden-server-docker-security)
+  - [paracraft下载页迁移](paracraft-download-page)
 - [TODO](TODO)
   - [WXA](WXA_TODO)
