@@ -2,7 +2,7 @@
 
 - backup:
     - https://docs.gitlab.com/omnibus/settings/backups.html
-    - https://docs.gitlab.com/ce/raketasks/backup_restore.html#creating-a-backup-of-the-gitlab-system
+    - https://docs.gitlab.com/omnibus/settings/backups.html#backup-and-restore-omnibus-gitlab-configuration
 - restore:
     - https://docs.gitlab.com/ce/raketasks/backup_restore.html#restore
 
@@ -62,6 +62,10 @@ ref: https://docs.gitlab.com/ce/raketasks/backup_restore.html#restore-for-omnibu
 
     mv /etc/gitlab /etc/gitlab.$(date "+%s_%Y_%m_%d")
     tar -xf etc-gitlab-1504750531_2017_09_07.tar -C /
+
+更改配置数据之后，记得重新配置
+
+    gitlab-ctl reconfigure
 
 ## issues
 
