@@ -1,7 +1,10 @@
 # gitlab backup and restore
 
-- backup: https://docs.gitlab.com/omnibus/settings/backups.html
-- restore: https://docs.gitlab.com/ce/raketasks/backup_restore.html#restore-for-omnibus-installations
+- backup:
+    - https://docs.gitlab.com/omnibus/settings/backups.html
+    - https://docs.gitlab.com/ce/raketasks/backup_restore.html#creating-a-backup-of-the-gitlab-system
+- restore:
+    - https://docs.gitlab.com/ce/raketasks/backup_restore.html#restore-for-omnibus-installations
 
 ## version
 
@@ -13,7 +16,23 @@
 
 backup过程除了application的数据之外，也要备份config&secret数据
 
+### application数据
+
+> sudo -u git gitlab-rake gitlab:backup:create 
+
+### config数据
+
+
+
 ## restore
+
+### application数据
+
+> gitlab-rake gitlab:backup:restore BACKUP=1504750513_2017_09_07_9.4.3 force=yes
+
+### config数据
+
+
 
 ### issue: restore repository, rake abort!
 
@@ -58,9 +77,11 @@ projects表与routes表保持一致，routes多承载了14条多余的namespace�
 
 3) 删除routes表中，source_type='Namespace'且source_id不存在于namespaces表中的数据
 
-    select * from routes where source_type='Namespace' and source_id not in (select id from namespaces);
+```
+select * from routes where source_type='Namespace' and source_id not in (select id from namespaces);
+```
 
-有14条数据，可以说是无用数据
+一共有14条数据，可以说是无用数据
 
     -- 删除要谨慎
     delete from routes where source_type='Namespace' and source_id not in (select id from namespaces);
