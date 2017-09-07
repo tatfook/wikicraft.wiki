@@ -4,7 +4,7 @@
     - https://docs.gitlab.com/omnibus/settings/backups.html
     - https://docs.gitlab.com/ce/raketasks/backup_restore.html#creating-a-backup-of-the-gitlab-system
 - restore:
-    - https://docs.gitlab.com/ce/raketasks/backup_restore.html#restore-for-omnibus-installations
+    - https://docs.gitlab.com/ce/raketasks/backup_restore.html#restore
 
 ## version
 
@@ -18,21 +18,52 @@ backup过程除了application的数据之外，也要备份config&secret数据
 
 ### application数据
 
-> sudo -u git gitlab-rake gitlab:backup:create 
+ref: [use STRATEGY copy](https://docs.gitlab.com/ce/raketasks/backup_restore.html#backup-strategy-option)
+
+    sudo -u git gitlab-rake gitlab:backup:create STRATEGY=copy
 
 ### config数据
 
+将gitlab etc的配置进行备份
 
+    pushd /var/opt/gitlab/backups
+    umask 0077
+    tar -cf $(date "+etc-gitlab-%s_%Y_%m_%d.tar") -C / etc/gitlab
+    popd
 
 ## restore
 
+ref: https://docs.gitlab.com/ce/raketasks/backup_restore.html#restore-for-omnibus-installations
+
 ### application数据
 
-> gitlab-rake gitlab:backup:restore BACKUP=1504750513_2017_09_07_9.4.3 force=yes
+将备份文件放置固定目录
+
+    cp 1493107454_2017_04_25_9.1.0_gitlab_backup.tar /var/opt/gitlab/backups/
+
+停止与数据库连接的服务
+
+    gitlab-ctl stop unicorn
+    gitlab-ctl stop sidekiq
+    gitlab-ctl status
+
+恢复
+
+    gitlab-rake gitlab:backup:restore BACKUP=1493107454_2017_04_25_9.1.0 force=yes
+
+启动服务并检测完整性
+
+    gitlab-ctl start
+    gitlab-rake gitlab:check SANITIZE=true
 
 ### config数据
 
+将原有的配置数据备份，用新数据覆盖
 
+    mv /etc/gitlab /etc/gitlab.$(date "+%s_%Y_%m_%d")
+    tar -xf etc-gitlab-1504750531_2017_09_07.tar -C /
+
+## issues
 
 ### issue: restore repository, rake abort!
 
@@ -152,8 +183,3 @@ git用户的根目录为/var/opt/gitlab，其下有一个.ssh/authorized_keys文
 当我们从server-master备份，从server-slave恢复，可能会覆盖server-slave的authorized_keys。从恢复的角度来讲是合理的，保持一致性
 
 
-## sanitize
-
-备份恢复之后，进行完整性检测，有没有什么问题
-
-> gitlab-rake gitlab:check SANITIZE=true
