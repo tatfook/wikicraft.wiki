@@ -51,10 +51,10 @@ projects表与routes表保持一致，routes多承载了14条多余的namespace�
 
 删除projects
 
-    select * from projects where namespace_id not in (select id from namespaces));
+    select * from projects where namespace_id not in (select id from namespaces);
 
     -- 删除要谨慎
-    delete from projects where namespace_id not in (select id from namespaces));
+    delete from projects where namespace_id not in (select id from namespaces);
 
 3) 删除routes表中，source_type='Namespace'且source_id不存在于namespaces表中的数据
 
