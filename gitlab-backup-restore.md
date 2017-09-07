@@ -187,3 +187,172 @@ git用户的根目录为/var/opt/gitlab，其下有一个.ssh/authorized_keys文
 当我们从server-master备份，从server-slave恢复，可能会覆盖server-slave的authorized_keys。从恢复的角度来讲是合理的，保持一致性
 
 
+----------
+
+## 调试技巧
+
+### gitlab备份恢复的原理
+
+gitlab本质是管理git repo的工具，其数据主要包括 git
+repo，用于管理帐户与仓库信息的 数据库，一些不属于git管理的静态资源。
+
+在备份的时候，相当于委托各个部分都进行备份，最后将其整合到一个tar文件中。
+- 数据库使用 pg_dump
+- git repo与静态资源 使用文件
+
+恢复的过程就是备份的反过程
+- 导入数据库
+- 根据数据库信息，导入用户仓库
+- 恢复静态资源
+
+### 相关源代码位置
+
+gitlab使用rake脚本进行备份/恢复过程
+
+path: `/opt/gitlab/embedded/service/gitlab-rails/lib/tasks/gitlab/backup.rake`
+
+其中引用了`Backup`模块，其定义于
+
+path: `/opt/gitlab/embedded/service/gitlab-rails/lib/backup/*.rb`
+
+### 内置数据库的使用
+
+gitlab中的postgresql数据库运行在本地，没有对外提供连接，只能在主机内部通过socket文件进行连接通信
+
+ref: https://stackoverflow.com/questions/30282149/direct-access-to-to-gitlab-database
+
+关键在于-h选项，指向本地路径
+
+    sudo -u gitlab-psql /opt/gitlab/embedded/bin/psql -h /var/opt/gitlab/postgresql/ gitlabhq_production
+
+第二种方式
+
+    gitlab-rails dbconsole
+
+### 单独对数据库进行备份恢复
+
+如果可以本地连接数据库，单独备份/恢复数据库就不是问题
+
+备份数据库，注意-c选项，在重建表之前先删除表
+
+    sudo -u gitlab-psql /opt/gitlab/embedded/bin/pg_dump -c -h /var/opt/gitlab/postgresql/ gitlabhq_production | gzip > /tmp/dump.sql.gz
+
+恢复数据库
+
+    gunzip -c /tmp/dump.sql.gz | sudo -u gitlab-psql /opt/gitlab/embedded/bin/psql -h /var/opt/gitlab/postgresql/ gitlabhq_production
+
+> 可见最后的makefile文件
+
+### hack backup pkg
+
+一般使用
+
+    gitlab-rake gitlab:backup:create
+
+备份之后，在`/var/opt/gitlab/backups`目录下会生成一个tar文件，包含了所有备份的数据
+
+可以将这个文件移至测试环境，进行恢复的研究
+
+前提
+- 我们在一个新的gitlab测试环境，与备份gitlab的环境版本完全相同
+- tar文件已在`/var/opt/gitlab/backups`目录
+- tar文件权限为git:git
+- makefile也在`/var/opt/gitlab/backups`目录
+
+备份tar文件
+
+    make bak
+
+解包tar文件，先内部有什么数据。数据解压在extract目录，数据库在extract/db
+
+    make unpack
+
+在进行文件与数据库修改之后，再将其打包回来，作为恢复文件
+
+    make pack
+
+gitlab恢复（理论上来讲，需要先停止sidekiq与unicorn服务，这里先忽略）
+
+    make restore
+
+检测完整性
+
+    make sanitize
+
+如果将tar文件修改的面目全非，再将其恢复回来
+
+    make origin
+
+
+### makefile
+
+```makefile
+TARFILE=1503976223_2017_08_29_9.4.3_gitlab_backup.tar
+
+all:
+    echo "select your action..."
+
+bak:
+    cp -a $TARFILE $TARFILE.bak
+
+unpack:
+    mkdir -p extract
+    tar -xvf $TARFILE -C extract/
+    (cd extract/db; sudo -u git gunzip -c database.sql.gz > database.sql)
+
+pack:
+    (cd extract/db; sudo -u git gzip -c database.sql > database.sql.gz)
+    (cd extract; sudo -u git tar -cvf ../$TARFILE .)
+
+restore:
+    gitlab-rake gitlab:backup:restore BACKUP=1503976223_2017_08_29_9.4.3
+
+origin:
+    cp -a $TARFILE.bak $TARFILE
+
+sanitize:
+    gitlab-rake gitlab:check SANITIZE=true
+
+dumpsql:
+    sudo -u gitlab-psql /opt/gitlab/embedded/bin/pg_dump -c -h /var/opt/gitlab/postgresql/ gitlabhq_production | gzip > /tmp/dump.sql.gz
+
+restoresql:
+    gunzip -c /tmp/dump.sql.gz | sudo -u gitlab-psql /opt/gitlab/embedded/bin/psql -h /var/opt/gitlab/postgresql/ gitlabhq_production
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
