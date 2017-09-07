@@ -233,6 +233,10 @@ ref: https://stackoverflow.com/questions/30282149/direct-access-to-to-gitlab-dat
 
 如果可以本地连接数据库，单独备份/恢复数据库就不是问题
 
+ref:
+- https://www.postgresql.org/docs/9.5/static/backup-dump.html
+- https://docs.gitlab.com/omnibus/settings/database.html
+
 备份数据库，注意-c选项，在重建表之前先删除表
 
     sudo -u gitlab-psql /opt/gitlab/embedded/bin/pg_dump -c -h /var/opt/gitlab/postgresql/ gitlabhq_production | gzip > /tmp/dump.sql.gz
