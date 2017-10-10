@@ -20,6 +20,7 @@ backup过程除了application的数据之外，也要备份config&secret数据
 
 ref: [use STRATEGY copy](https://docs.gitlab.com/ce/raketasks/backup_restore.html#backup-strategy-option)
 
+    ulimit -u unlimited  # or you will get too many open files error
     sudo -u git gitlab-rake gitlab:backup:create STRATEGY=copy
 
 ### config数据
