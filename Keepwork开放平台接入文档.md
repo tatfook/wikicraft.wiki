@@ -64,8 +64,8 @@ oauthToken是用户在第三方服务器的唯一凭据，用户通过第三方�
 **参数说明：**
 
     |参数           |是否必须|说明
-    |code          |是     |在网站或客户端获取的OAuthToken，需与username一致，否则返回空数据
-    |username      |否     |keepwork用户名，需与code一致，否则返回空数据
+    |code          |是     |在网站或客户端获取的OAuthToken，请确保数据正确，否则返回空数据
+    |username      |否     |keepwork用户名，请确保数据正确，否则返回空数据
     |client_id     |是     |第三方服务商唯一凭证
     |client_secret |是     |第三方服务商唯一凭证密钥，即client_secret
 
