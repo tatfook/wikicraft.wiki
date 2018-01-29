@@ -10,7 +10,7 @@
   - [测试手册](TestGuide)
 - 模块
   - [[WikiModPackageManager]]
-  - [[WikiModWorld]]
+  - [[AgentScript]]
   - [[WikiModOrg]]
   - [[WikiModLesson]]
   - [[WikiModVideo]]
